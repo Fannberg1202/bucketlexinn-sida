@@ -18,8 +18,8 @@
 //   glosur    stuttar athugasemdir
 //   mynd      mynd sem bakgrunnur í „Ár í hnotskurn“, t.d. "videos/zakynthos/utgafa/cover.jpg" (valkvætt)
 //             (er líka forsíðumynd myndbandsins á index.html)
-//   myndband  slóð á myndband sem spilast á síðunni, t.d. "videos/bahamas/reel.mp4" (valkvætt)
-//   myndir    listi af myndum sem birtast undir atriðinu, t.d. ["videos/bahamas/1.jpg"] (valkvætt)
+//   myndband  slóð á myndband sem spilast á síðunni, t.d. "media/bahamas/reel.mp4" (valkvætt)
+//   myndir    listi af myndum sem birtast undir atriðinu, t.d. ["media/bahamas/1.jpg"] (valkvætt)
 //
 // Lesið úr Google Drive (VIDEO/Ferðir) og Instagram-niðurhali 20. des 2026.
 // Allt staðfest af Alexander 20. des 2026.
@@ -29,6 +29,9 @@ window.BUCKET = [
   // Staðfest úr Instagram-niðurhali 20. des 2026 (✅ í pósti eða story).
   {
     id: "bahamas",
+    mynd: "media/bahamas/cover.jpg",
+    myndband: "media/bahamas/reel.mp4",
+    myndir: ["media/bahamas/1.jpg"],
     titill: "Ferð til Bahamas",
     flokkur: "Ferðalög",
     stada: "lokid",
@@ -40,6 +43,9 @@ window.BUCKET = [
   },
   {
     id: "hakarlar",
+    mynd: "media/hakarlar/cover.jpg",
+    myndband: "media/hakarlar/reel.mp4",
+    myndir: ["media/hakarlar/1.jpg"],
     titill: "Synda með hákörlum",
     flokkur: "Ævintýri",
     stada: "lokid",
@@ -50,6 +56,9 @@ window.BUCKET = [
   },
   {
     id: "pig-beach",
+    mynd: "media/pig-beach/cover.jpg",
+    myndband: "media/pig-beach/reel.mp4",
+    myndir: ["media/pig-beach/1.jpg"],
     titill: "Pig Beach",
     flokkur: "Upplifun",
     stada: "lokid",
@@ -70,6 +79,9 @@ window.BUCKET = [
   },
   {
     id: "laugavegshlaupid",
+    mynd: "media/laugavegshlaupid/cover.jpg",
+    myndband: "media/laugavegshlaupid/reel.mp4",
+    myndir: ["media/laugavegshlaupid/1.jpg", "media/laugavegshlaupid/2.jpg", "media/laugavegshlaupid/3.jpg"],
     titill: "Laugavegshlaupið",
     flokkur: "Áskorun",
     stada: "lokid",
@@ -100,6 +112,9 @@ window.BUCKET = [
   },
   {
     id: "kofunarrettindi",
+    mynd: "media/kofunarrettindi/cover.jpg",
+    myndband: "media/kofunarrettindi/reel.mp4",
+    myndir: ["media/kofunarrettindi/1.jpg"],
     titill: "Köfunarréttindi (PADI Open Water)",
     flokkur: "Lærdómur",
     stada: "lokid",
