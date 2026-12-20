@@ -166,7 +166,7 @@ window.BUCKET = [
   },
 
   // ───────── Á eftir ─────────
-  { id: "snorkl-hahyrningar", mynd: "media/snorkl-hahyrningar/cover.jpg", myndband: "media/snorkl-hahyrningar/reel.mp4", myndir: ["media/snorkl-hahyrningar/1.jpg", "media/snorkl-hahyrningar/2.jpg", "media/snorkl-hahyrningar/3.jpg"], titill: "Snorkla með háhyrningum", flokkur: "Ævintýri", stada: "draumur",
+  { id: "snorkl-hahyrningar", mynd: "media/snorkl-hahyrningar/cover.jpg", myndband: "media/snorkl-hahyrningar/reel-full.mp4", myndir: ["media/snorkl-hahyrningar/1.jpg", "media/snorkl-hahyrningar/2.jpg", "media/snorkl-hahyrningar/3.jpg", "media/snorkl-hahyrningar/4.mp4"], titill: "Snorkla með háhyrningum", flokkur: "Ævintýri", stada: "draumur",
     stadur: { nafn: "Skjervøy, Noregi", lat: 70.028, lng: 20.966 }, video: "birt",
     glosur: "1. tilraun 6.–9. nóv 2026 ❌: skítaveður og engir háhyrningar. Reel „Synda með Killer Whales❌“ birt 18. nóv. Tímabilið er nóv–jan. Reyni aftur síðar." },
   { id: "hvitahakarl", titill: "Cage dive með hvítháfi", flokkur: "Ævintýri", stada: "draumur",
