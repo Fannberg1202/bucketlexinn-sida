@@ -3,198 +3,296 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BucketLexinn</title>
+<title>BucketLexinn – bucket listinn</title>
+<meta name="description" content="Bucket listinn hans Lexa: það sem er búið, það sem er planað og það sem er enn draumur.">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
   :root{
-    --bg:#0e1116; --card:#161b22; --line:#262d36; --txt:#e6edf3; --mut:#8b96a3;
-    --accent:#4fd1c5; --done:#4fd1c5; --plan:#f6c453; --dream:#a78bfa;
+    --bg:#fafaf9; --card:#fff; --ink:#111827; --ink2:#374151; --mut:#6b7280; --faint:#9ca3af;
+    --line:#e7e5e4; --soft:#f5f5f4;
+    --lokid:#0f766e; --planad:#c2410c; --draumur:#4f46e5;
+    --sea:#eef2f6;
+    --r:14px;
   }
   *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
-  .wrap{max-width:1100px;margin:0 auto;padding:32px 20px 64px}
-  header{display:flex;align-items:center;gap:28px;flex-wrap:wrap;margin-bottom:28px}
-  h1{margin:0;font-size:34px;letter-spacing:-.5px}
-  h1 a{color:inherit;text-decoration:none}
-  .sub{color:var(--mut);margin:4px 0 0}
-  .ring{width:110px;height:110px;flex:none}
-  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:28px}
-  .stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
-  .stat b{display:block;font-size:26px;font-variant-numeric:tabular-nums}
-  .stat span{color:var(--mut);font-size:13px}
-  h2{font-size:18px;margin:36px 0 12px}
-  .bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
-  .bar button,.bar input{background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font:inherit;cursor:pointer}
-  .bar input{cursor:text;min-width:200px}
-  .bar button.on{background:var(--txt);color:var(--bg);border-color:var(--txt)}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
-  .item{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
-  .item.lokid{--c:var(--done)} .item.planad{--c:var(--plan)} .item.draumur{--c:var(--dream)}
-  .item h3{margin:0;font-size:16px}
-  .item.lokid h3::before{content:"✓ ";color:var(--done)}
-  .meta{color:var(--mut);font-size:13px;display:flex;gap:10px;flex-wrap:wrap}
-  .pill{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:1px 8px;color:var(--mut)}
-  .item a{color:var(--accent);font-size:13px}
-  .vid{display:flex;gap:4px;margin-top:4px}
-  .vid i{flex:1;height:4px;border-radius:2px;background:var(--line)}
-  .vid i.on{background:var(--accent)}
-  .vidlbl{font-size:12px;color:var(--mut)}
-  #map{height:380px;border-radius:12px;border:1px solid var(--line);background:var(--card)}
-  .board{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-  .col{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;min-height:80px}
-  .col h4{margin:0 0 8px;font-size:13px;color:var(--mut);text-transform:uppercase;letter-spacing:.5px}
-  .col div{padding:6px 8px;border-radius:6px;background:var(--bg);margin-bottom:6px;font-size:14px}
-  .timeline{border-left:2px solid var(--line);margin-left:6px;padding-left:18px}
-  .tl{position:relative;margin-bottom:14px}
-  .tl::before{content:"";position:absolute;left:-25px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--done)}
-  .tl small{color:var(--mut)}
-  .empty{color:var(--mut);font-style:italic}
-  @media (max-width:700px){.board{grid-template-columns:1fr 1fr}}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+  /* Haus */
+  .top{position:sticky;top:0;z-index:1000;background:rgba(250,250,249,.85);backdrop-filter:saturate(180%) blur(12px);-webkit-backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid var(--line)}
+  .top .wrap{display:flex;align-items:center;gap:28px;height:60px}
+  .brand{font-weight:700;letter-spacing:-.2px;text-decoration:none;font-size:16px}
+  .brand span{color:var(--lokid)}
+  .nav{display:flex;gap:22px;margin-left:auto;font-size:14px}
+  .nav a{text-decoration:none;color:var(--mut);transition:color .15s}
+  .nav a:hover{color:var(--ink)}
+  .nav a.cta{color:var(--ink);font-weight:600}
+
+  /* Hetja */
+  .hero{padding:72px 0 40px}
+  .eyebrow{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--lokid);margin:0 0 14px}
+  h1{font-size:clamp(38px,6vw,64px);line-height:1.02;letter-spacing:-.035em;margin:0 0 18px;font-weight:750}
+  .lead{font-size:18px;color:var(--mut);max-width:560px;margin:0}
+  .progress{margin-top:44px;display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+  .progress > div{background:var(--card);padding:22px 24px}
+  .big{font-size:34px;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1.1}
+  .big small{font-size:18px;color:var(--faint);font-weight:600}
+  .lbl{font-size:13px;color:var(--mut);margin-top:4px}
+  .track{height:6px;background:var(--soft);border-radius:99px;margin-top:16px;overflow:hidden}
+  .track i{display:block;height:100%;background:var(--lokid);border-radius:99px;width:var(--w);animation:grow 1.1s cubic-bezier(.2,.8,.2,1) both}
+  @keyframes grow{from{width:0}}
+
+  /* Kaflar */
+  section{padding:56px 0 8px}
+  .sh{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:20px;flex-wrap:wrap}
+  h2{font-size:26px;letter-spacing:-.02em;margin:0;font-weight:700}
+  .sh p{margin:4px 0 0;color:var(--mut);font-size:14px}
+
+  /* Síur */
+  .tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+  .seg{display:inline-flex;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:3px}
+  .seg button{border:0;background:none;font:inherit;font-size:13.5px;color:var(--mut);padding:6px 14px;border-radius:7px;cursor:pointer;transition:all .15s}
+  .seg button.on{background:var(--card);color:var(--ink);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+  .seg button .n{color:var(--faint);font-weight:500;margin-left:5px}
+  select,.search{font:inherit;font-size:13.5px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:8px 12px;height:38px}
+  .search{flex:1;min-width:180px;max-width:280px;margin-left:auto}
+  select:focus,.search:focus{outline:2px solid #d6d3d1;outline-offset:0}
+
+  /* Spjöld */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 20px 18px;display:flex;flex-direction:column;gap:10px;transition:border-color .15s,box-shadow .15s}
+  .card:hover{border-color:#d6d3d1;box-shadow:0 4px 18px -8px rgba(0,0,0,.12)}
+  .ctop{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--c)}
+  .badge::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--c)}
+  .lokid{--c:var(--lokid)} .planad{--c:var(--planad)} .draumur{--c:var(--draumur)}
+  .cat{font-size:12px;color:var(--faint)}
+  .card h3{margin:0;font-size:17px;letter-spacing:-.01em;line-height:1.3;font-weight:650}
+  .facts{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mut)}
+  .note{font-size:14px;color:var(--ink2);margin:0}
+  .cfoot{margin-top:auto;padding-top:12px;border-top:1px solid var(--soft);display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12.5px;color:var(--mut)}
+  .vs{display:flex;align-items:center;gap:10px}
+  .steps{display:flex;gap:3px}
+  .steps i{width:18px;height:4px;border-radius:2px;background:var(--line)}
+  .steps i.on{background:var(--ink)}
+  .cfoot a{font-weight:600;color:var(--ink);text-decoration:none}
+  .cfoot a:hover{text-decoration:underline}
+  .empty{color:var(--mut);padding:24px 0}
+
+  /* Kort */
+  .mapbox{position:relative;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--sea)}
+  #map{height:520px;background:var(--sea)}
+  .legend{position:absolute;left:14px;bottom:14px;z-index:500;background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:10px;padding:8px 12px;display:flex;gap:14px;font-size:12.5px}
+  .legend span{display:inline-flex;align-items:center;gap:6px}
+  .legend span::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c)}
+  .leaflet-container{font:inherit}
+  .leaflet-popup-content-wrapper{border-radius:10px;box-shadow:0 8px 30px -10px rgba(0,0,0,.25)}
+  .leaflet-popup-content{margin:12px 14px;font-size:13px;line-height:1.45}
+  .leaflet-popup-content b{font-size:14px}
+  .leaflet-control-zoom a{color:var(--ink)!important}
+
+  /* Video */
+  .pipe{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;align-items:start}
+  .stage{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+  .stage h4{margin:0 0 12px;font-size:13px;font-weight:600;color:var(--mut);display:flex;justify-content:space-between}
+  .stage h4 b{color:var(--ink);font-variant-numeric:tabular-nums}
+  .stage ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+  .stage li{font-size:13.5px;padding:7px 10px;background:var(--soft);border-radius:8px}
+  .stage li em{font-style:normal;color:var(--faint);font-size:12px;margin-left:4px}
+  .stage .none{font-size:13px;color:var(--faint)}
+
+  /* Tímalína */
+  .tl{border-left:1px solid var(--line);margin-left:4px}
+  .yr{font-size:13px;font-weight:700;color:var(--faint);letter-spacing:.06em;margin:0 0 12px -4px;padding:22px 0 4px;background:var(--bg);position:relative}
+  .yr:first-child{padding-top:0}
+  .ev{position:relative;padding:0 0 18px 26px}
+  .ev::before{content:"";position:absolute;left:-5px;top:7px;width:9px;height:9px;border-radius:50%;background:var(--card);border:2px solid var(--lokid);box-sizing:border-box}
+  .ev b{font-weight:600}
+  .ev div{font-size:13px;color:var(--mut)}
+
+  footer{margin-top:72px;border-top:1px solid var(--line);padding:28px 0 48px;color:var(--mut);font-size:13px}
+  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  footer a{color:var(--ink);text-decoration:none;font-weight:600}
+
+  @media (max-width:860px){
+    .progress{grid-template-columns:repeat(3,1fr)}
+    .progress > div{padding:18px}
+    .progress > div:first-child{grid-column:1/-1}
+    .pipe{grid-template-columns:1fr 1fr}
+    .nav a:not(.cta){display:none}
+    .search{max-width:none;margin-left:0}
+  }
+  @media (max-width:520px){
+    .hero{padding:48px 0 28px}
+    .grid{grid-template-columns:1fr}
+    #map{height:400px}
+    .legend{left:8px;right:8px;bottom:8px;justify-content:center}
+  }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <svg class="ring" viewBox="0 0 120 120" aria-label="Framvinda">
-      <circle cx="60" cy="60" r="50" fill="none" stroke="#262d36" stroke-width="12"/>
-      <circle id="ringArc" cx="60" cy="60" r="50" fill="none" stroke="#4fd1c5" stroke-width="12"
-              stroke-linecap="round" transform="rotate(-90 60 60)" stroke-dasharray="0 999"/>
-      <text id="ringTxt" x="60" y="67" text-anchor="middle" fill="#e6edf3" font-size="24" font-weight="700">0%</text>
-    </svg>
-    <div>
-      <h1><a href="https://www.instagram.com/bucketlexinn/" target="_blank" rel="noopener">BucketLexinn</a></h1>
-      <p class="sub">Allt sem ég ætla að gera, og það sem ég er búinn að gera.</p>
-      <p class="sub"><a href="ar.html" style="color:var(--accent)">✨ Ár í hnotskurn →</a></p>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#">Bucket<span>Lexinn</span></a>
+    <nav class="nav">
+      <a href="#listinn">Listinn</a>
+      <a href="#kort">Kort</a>
+      <a href="#video">Video</a>
+      <a href="#timalina">Tímalína</a>
+      <a class="cta" href="ar.html">Ár í hnotskurn →</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <p class="eyebrow">Bucket listinn</p>
+    <h1>Allt sem ég ætla<br>að gera í lífinu.</h1>
+    <p class="lead">Það sem er búið, það sem er planað og það sem er enn draumur. Hvert atriði er tekið upp og birt á <a href="https://www.instagram.com/bucketlexinn/" target="_blank" rel="noopener">@bucketlexinn</a>.</p>
+    <div class="progress" id="progress"></div>
+  </div>
+
+  <section id="listinn">
+    <div class="sh"><div><h2>Listinn</h2><p id="listsub"></p></div></div>
+    <div class="tools">
+      <div class="seg" id="seg"></div>
+      <select id="cat" aria-label="Flokkur"></select>
+      <input class="search" id="q" type="search" placeholder="Leita á listanum" aria-label="Leita">
     </div>
-  </header>
+    <div class="grid" id="list"></div>
+  </section>
 
-  <section class="stats" id="stats"></section>
+  <section id="kort">
+    <div class="sh"><div><h2>Kort</h2><p>Staðirnir á listanum. Smelltu á punkt til að sjá hvað.</p></div></div>
+    <div class="mapbox">
+      <div id="map" role="img" aria-label="Kort af stöðunum á listanum"></div>
+      <div class="legend"><span class="lokid">Lokið</span><span class="planad">Planað</span><span class="draumur">Draumur</span></div>
+    </div>
+  </section>
 
-  <h2>Listinn</h2>
-  <div class="bar" id="filters"></div>
-  <div class="bar" id="cats"></div>
-  <div class="grid" id="list"></div>
+  <section id="video">
+    <div class="sh"><div><h2>Video</h2><p>Hvar hvert video stendur, frá upptöku til birtingar.</p></div></div>
+    <div class="pipe" id="pipe"></div>
+  </section>
 
-  <h2>Kort</h2>
-  <div id="map"></div>
+  <section id="timalina">
+    <div class="sh"><div><h2>Tímalína</h2><p>Það sem er búið, nýjast efst.</p></div></div>
+    <div class="tl" id="tl"></div>
+  </section>
+</main>
 
-  <h2>Video-framvinda</h2>
-  <div class="board" id="board"></div>
-
-  <h2>Tímalína – lokið</h2>
-  <div class="timeline" id="timeline"></div>
-</div>
+<footer>
+  <div class="wrap">
+    <span>BucketLexinn · síðast klárað <span id="updated"></span></span>
+    <span><a href="https://www.instagram.com/bucketlexinn/" target="_blank" rel="noopener">Instagram</a> · <a href="ar.html">Ár í hnotskurn</a></span>
+  </div>
+</footer>
 
 <script src="data/bucketlist.js"></script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 const ALL = window.BUCKET || [];
-const D = ALL.filter(d => d.tegund !== "stemning"); // bucket listinn sjálfur
+const D = ALL.filter(d => d.tegund !== "stemning");           // bucket listinn sjálfur
 const STADA = {lokid:"Lokið", planad:"Planað", draumur:"Draumur"};
 const VID = ["ekkert","tekid","klippt","birt"];
 const VIDLBL = {ekkert:"Ekki tekið upp", tekid:"Tekið upp", klippt:"Klippt", birt:"Birt"};
-const kr = n => n.toLocaleString("is-IS") + " kr";
-const fdate = s => !s ? "" : s.length === 7
-  ? new Date(s + "-15").toLocaleDateString("is-IS",{month:"long",year:"numeric"})
-  : new Date(s).toLocaleDateString("is-IS",{day:"numeric",month:"short",year:"numeric"});
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const MAN = ["janúar","febrúar","mars","apríl","maí","júní","júlí","ágúst","september","október","nóvember","desember"];
+const fdate = s => { if(!s) return ""; const [y,m,d] = s.split("-").map(Number);
+  return d ? `${d}. ${MAN[m-1]} ${y}` : `${MAN[m-1]} ${y}`; };
+const num = n => n.toLocaleString("de-DE");                    // 1.234 (íslenskt snið)
 
-let fStada = "allt", fCat = "allt", q = "";
-
-// Framvindu-hringur + tölur
+// ── Framvinda ──
 const done = D.filter(d => d.stada === "lokid");
 const pct = D.length ? Math.round(done.length / D.length * 100) : 0;
-document.getElementById("ringArc").setAttribute("stroke-dasharray", `${(pct/100)*314.16} 999`);
-document.getElementById("ringTxt").textContent = pct + "%";
 const yr = new Date().getFullYear();
-const spent = done.reduce((s,d) => s + (d.kostnadur||0), 0);
-const left = D.filter(d => d.stada !== "lokid").reduce((s,d) => s + (d.kostnadur||0), 0);
-const stats = [
-  [done.length + " / " + D.length, "hlutir kláraðir"],
-  [done.filter(d => (d.dags||"").startsWith(yr)).length, `kláraðir ${yr}`],
-  [D.filter(d => d.stada === "planad").length, "planaðir"],
-  [D.filter(d => d.video === "birt").length, "video birt"],
-  [D.reduce((s,d) => s + (d.likes||0), 0), "likes á Instagram"],
-  [kr(spent), "eytt í ævintýri"],
-  [kr(left), "áætlað eftir"],
-];
-document.getElementById("stats").innerHTML = stats.map(([b,s]) => `<div class="stat"><b>${b}</b><span>${s}</span></div>`).join("");
+const likes = D.reduce((s,d) => s + (d.likes||0), 0);
+document.getElementById("progress").innerHTML = [
+  `<div><div class="big">${done.length}<small> / ${D.length}</small></div><div class="lbl">atriði klárað · ${pct}%</div><div class="track"><i style="--w:${pct}%"></i></div></div>`,
+  `<div><div class="big">${done.filter(d => (d.dags||"").startsWith(yr)).length}</div><div class="lbl">klárað ${yr}</div></div>`,
+  `<div><div class="big">${D.filter(d => d.stada==="planad").length}</div><div class="lbl">planað næst</div></div>`,
+  `<div><div class="big">${ALL.filter(d => d.video==="birt").length}</div><div class="lbl">video birt</div></div>`,
+].join("");
+const last = done.map(d => d.dags||"").filter(Boolean).sort().pop();
+document.getElementById("updated").textContent = last ? fdate(last) : "";
 
-// Síur
-function btns(el, opts, cur, set){
-  el.innerHTML = opts.map(([v,l]) => `<button data-v="${esc(v)}" class="${v===cur?"on":""}">${esc(l)}</button>`).join("");
-  el.onclick = e => { const v = e.target.dataset.v; if(v!==undefined){ set(v); render(); } };
+// ── Listinn ──
+let fStada = "allt", fCat = "allt", q = "";
+const cats = [...new Set(D.map(d => d.flokkur).filter(Boolean))].sort((a,b) => a.localeCompare(b,"is"));
+const count = s => s==="allt" ? D.length : D.filter(d => d.stada===s).length;
+function seg(){
+  document.getElementById("seg").innerHTML = [["allt","Allt"],["lokid","Lokið"],["planad","Planað"],["draumur","Draumur"]]
+    .map(([v,l]) => `<button data-v="${v}" class="${v===fStada?"on":""}">${l}<span class="n">${count(v)}</span></button>`).join("");
 }
-const cats = [...new Set(D.map(d => d.flokkur).filter(Boolean))];
+document.getElementById("seg").onclick = e => { const b = e.target.closest("button"); if(b){ fStada = b.dataset.v; seg(); list(); } };
+const sel = document.getElementById("cat");
+sel.innerHTML = `<option value="allt">Allir flokkar</option>` + cats.map(c => `<option>${esc(c)}</option>`).join("");
+sel.onchange = () => { fCat = sel.value; list(); };
+document.getElementById("q").oninput = e => { q = e.target.value.toLowerCase(); list(); };
 
-function render(){
-  btns(document.getElementById("filters"),
-    [["allt","Allt"],["lokid","Lokið"],["planad","Planað"],["draumur","Draumur"]], fStada, v => fStada = v);
-  const f = document.getElementById("filters");
-  if(!f.querySelector("input")){
-    const i = document.createElement("input"); i.placeholder = "Leita…"; i.value = q;
-    i.oninput = () => { q = i.value.toLowerCase(); renderList(); };
-    f.appendChild(i);
-  }
-  btns(document.getElementById("cats"), [["allt","Allir flokkar"], ...cats.map(c => [c,c])], fCat, v => fCat = v);
-  renderList();
+function card(d){
+  const vi = VID.indexOf(d.video||"ekkert");
+  const facts = [d.stadur?.nafn, d.dags && fdate(d.dags), d.likes && `${num(d.likes)} likes`].filter(Boolean);
+  const link = d.instagram ? `<a href="${esc(d.instagram)}" target="_blank" rel="noopener">Horfa →</a>` : "";
+  return `<article class="card ${d.stada}">
+    <div class="ctop"><span class="badge">${STADA[d.stada]||esc(d.stada)}</span><span class="cat">${esc(d.flokkur||"")}</span></div>
+    <h3>${esc(d.titill)}</h3>
+    ${facts.length ? `<div class="facts">${facts.map(f => `<span>${esc(f)}</span>`).join("")}</div>` : ""}
+    ${d.glosur ? `<p class="note">${esc(d.glosur)}</p>` : ""}
+    <div class="cfoot"><span class="vs"><span class="steps" title="Video: ${VIDLBL[d.video||"ekkert"]}">${[1,2,3].map(n => `<i class="${vi>=n?"on":""}"></i>`).join("")}</span>Video: ${VIDLBL[d.video||"ekkert"].toLowerCase()}</span>${link}</div>
+  </article>`;
 }
-function renderList(){
+function list(){
   const rows = D.filter(d =>
-    (fStada==="allt" || d.stada===fStada) &&
-    (fCat==="allt" || d.flokkur===fCat) &&
-    (!q || (d.titill+" "+(d.glosur||"")+" "+(d.stadur?.nafn||"")).toLowerCase().includes(q)));
-  const order = {lokid:2, planad:0, draumur:1};
-  rows.sort((a,b) => order[a.stada]-order[b.stada] || (a.dags||"9").localeCompare(b.dags||"9"));
-  document.getElementById("list").innerHTML = rows.length ? rows.map(d => {
-    const vi = VID.indexOf(d.video||"ekkert");
-    return `<div class="item ${d.stada}">
-      <h3>${esc(d.titill)}</h3>
-      <div class="meta"><span class="pill">${esc(STADA[d.stada]||d.stada)}</span>
-        ${d.flokkur?`<span>${esc(d.flokkur)}</span>`:""}
-        ${d.dags?`<span>${fdate(d.dags)}</span>`:""}
-        ${d.stadur?`<span>📍 ${esc(d.stadur.nafn)}</span>`:""}
-        ${d.kostnadur?`<span>${kr(d.kostnadur)}</span>`:""}
-        ${d.likes?`<span>♥ ${d.likes}</span>`:""}</div>
-      ${d.glosur?`<div>${esc(d.glosur)}</div>`:""}
-      <div class="vid">${[1,2,3].map(n => `<i class="${vi>=n?"on":""}"></i>`).join("")}</div>
-      <div class="vidlbl">Video: ${VIDLBL[d.video||"ekkert"]}</div>
-      <div class="meta">
-        ${d.instagram?`<a href="${esc(d.instagram)}" target="_blank" rel="noopener">Instagram →</a>`:""}
-        ${d.drive?`<a href="${esc(d.drive)}" target="_blank" rel="noopener">Hráefni á Drive</a>`:""}
-        ${d.klipp?`<a href="${esc(d.klipp)}" target="_blank" rel="noopener">Klippt útgáfa</a>`:""}
-      </div>
-    </div>`;
-  }).join("") : `<p class="empty">Ekkert passar við síuna.</p>`;
+    (fStada==="allt" || d.stada===fStada) && (fCat==="allt" || d.flokkur===fCat) &&
+    (!q || [d.titill, d.glosur, d.stadur?.nafn, d.flokkur].join(" ").toLowerCase().includes(q)));
+  const order = {lokid:0, planad:1, draumur:2};
+  rows.sort((a,b) => order[a.stada]-order[b.stada] ||
+    (a.stada==="lokid" ? (b.dags||"").localeCompare(a.dags||"") : a.titill.localeCompare(b.titill,"is")));
+  document.getElementById("list").innerHTML = rows.length ? rows.map(card).join("") : `<p class="empty">Ekkert passar við leitina.</p>`;
+  document.getElementById("listsub").textContent = `${rows.length} atriði${fStada!=="allt"||fCat!=="allt"||q ? " passa við síuna" : " á listanum"}`;
 }
-render();
+seg(); list();
 
-// Kort
+// ── Kort (eigin landaskrá úr Natural Earth, engar kortaflísar eða lyklar) ──
+const COL = {lokid:"#0f766e", planad:"#c2410c", draumur:"#4f46e5"};
 if (window.L) {
-  const map = L.map("map", {scrollWheelZoom:false}).setView([64.9,-19], 5);
-  L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",
-    {attribution:"&copy; OpenStreetMap &copy; CARTO"}).addTo(map);
-  const col = {lokid:"#4fd1c5", planad:"#f6c453", draumur:"#a78bfa"};
-  const pins = D.filter(d => d.stadur?.lat != null);
-  pins.forEach(d =>
-    L.circleMarker([d.stadur.lat, d.stadur.lng], {radius:8, color:col[d.stada], fillOpacity:.8})
-      .addTo(map).bindPopup(`<b>${esc(d.titill)}</b><br>${esc(d.stadur.nafn)} · ${STADA[d.stada]}`));
-  if (pins.length > 1) map.fitBounds(pins.map(d => [d.stadur.lat, d.stadur.lng]), {padding:[30,30]});
+  const map = L.map("map", {scrollWheelZoom:false, zoomSnap:.25, minZoom:1.5, maxZoom:8});
+  map.attributionControl.setPrefix(false).addAttribution("Natural Earth");
+  const pins = D.filter(d => d.stadur?.lat != null).sort((a,b) => (a.stada==="lokid") - (b.stada==="lokid"));
+  const b = pins.map(d => [d.stadur.lat, d.stadur.lng]);
+  b.length > 1 ? map.fitBounds(b, {padding:[40,40]}) : map.setView([64.9,-19], 4);
+  fetch("data/land.json").then(r => r.json()).then(g => {
+    L.geoJSON(g, {interactive:false, style:{fillColor:"#dfe3e8", fillOpacity:1, color:"#c9ced6", weight:.8}}).addTo(map);
+    pins.forEach(d => {
+      const m = L.circleMarker([d.stadur.lat, d.stadur.lng], {radius:7, color:"#fff", weight:2, fillColor:COL[d.stada], fillOpacity:1}).addTo(map);
+      m.bindPopup(`<b>${esc(d.titill)}</b><br>${esc(d.stadur.nafn)}<br><span style="color:${COL[d.stada]};font-weight:600">${STADA[d.stada]}</span>${d.dags?` · ${fdate(d.dags)}`:""}`);
+      m.on("mouseover", () => m.setStyle({radius:9})).on("mouseout", () => m.setStyle({radius:7}));
+    });
+  }).catch(() => document.getElementById("map").innerHTML = `<p class="empty" style="padding:20px">Kortið náði ekki að hlaðast.</p>`);
 } else {
-  document.getElementById("map").innerHTML = `<p class="empty" style="padding:16px">Kortið þarf nettengingu.</p>`;
+  document.getElementById("map").innerHTML = `<p class="empty" style="padding:20px">Kortið þarf nettengingu.</p>`;
 }
 
-// Video-borð
-document.getElementById("board").innerHTML = VID.map(v => {
+// ── Video ──
+document.getElementById("pipe").innerHTML = VID.map(v => {
   const its = ALL.filter(d => (d.video||"ekkert")===v && !(v==="ekkert" && d.stada!=="lokid"));
-  return `<div class="col"><h4>${VIDLBL[v]} (${its.length})</h4>${its.map(d => `<div>${esc(d.titill)}${d.tegund==="stemning"?' <small style="color:var(--mut)">· stemning</small>':""}</div>`).join("") || '<span class="empty">–</span>'}</div>`;
+  return `<div class="stage"><h4>${VIDLBL[v]}<b>${its.length}</b></h4>${its.length
+    ? `<ul>${its.map(d => `<li>${esc(d.titill)}${d.tegund==="stemning"?"<em>stemning</em>":""}</li>`).join("")}</ul>`
+    : `<span class="none">Ekkert hér</span>`}</div>`;
 }).join("");
 
-// Tímalína
+// ── Tímalína ──
 const tl = done.filter(d => d.dags).sort((a,b) => b.dags.localeCompare(a.dags));
-document.getElementById("timeline").innerHTML = tl.length
-  ? tl.map(d => `<div class="tl"><b>${esc(d.titill)}</b><br><small>${fdate(d.dags)}${d.stadur?" · "+esc(d.stadur.nafn):""}</small></div>`).join("")
-  : `<p class="empty">Ekkert klárað enn – áfram!</p>`;
+let html = "", cy = "";
+tl.forEach(d => {
+  const y = d.dags.slice(0,4);
+  if (y !== cy) { html += `<div class="yr">${y}</div>`; cy = y; }
+  html += `<div class="ev"><b>${esc(d.titill)}</b><div>${fdate(d.dags)}${d.stadur?" · "+esc(d.stadur.nafn):""}</div></div>`;
+});
+document.getElementById("tl").innerHTML = html || `<p class="empty">Ekkert klárað enn.</p>`;
 </script>
 </body>
 </html>
