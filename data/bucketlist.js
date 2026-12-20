@@ -84,7 +84,7 @@ window.BUCKET = [
     id: "laugavegshlaupid",
     mynd: "media/laugavegshlaupid/cover.jpg",
     myndband: "media/laugavegshlaupid/reel.mp4",
-    myndir: ["media/laugavegshlaupid/1.jpg", "media/laugavegshlaupid/2.jpg", "media/laugavegshlaupid/3.jpg"],
+    myndir: ["media/laugavegshlaupid/4.jpg", "media/laugavegshlaupid/5.jpg", "media/laugavegshlaupid/6.jpg", "media/laugavegshlaupid/7.mp4", "media/laugavegshlaupid/8.jpg", "media/laugavegshlaupid/9.jpg", "media/laugavegshlaupid/10.mp4", "media/laugavegshlaupid/11.mp4", "media/laugavegshlaupid/12.mp4", "media/laugavegshlaupid/13.jpg", "media/laugavegshlaupid/14.mp4", "media/laugavegshlaupid/15.mp4", "media/laugavegshlaupid/16.mp4", "media/laugavegshlaupid/17.jpg", "media/laugavegshlaupid/18.mp4", "media/laugavegshlaupid/19.mp4", "media/laugavegshlaupid/20.jpg", "media/laugavegshlaupid/21.jpg", "media/laugavegshlaupid/22.mp4", "media/laugavegshlaupid/23.mp4", "media/laugavegshlaupid/24.mp4", "media/laugavegshlaupid/25.mp4", "media/laugavegshlaupid/26.mp4", "media/laugavegshlaupid/27.mp4", "media/laugavegshlaupid/28.mp4", "media/laugavegshlaupid/29.mp4", "media/laugavegshlaupid/30.jpg", "media/laugavegshlaupid/31.jpg", "media/laugavegshlaupid/32.jpg", "media/laugavegshlaupid/33.mp4", "media/laugavegshlaupid/1.jpg", "media/laugavegshlaupid/2.jpg", "media/laugavegshlaupid/3.jpg"],
     titill: "Laugavegshlaupið",
     flokkur: "Áskorun",
     stada: "lokid",
