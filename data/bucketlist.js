@@ -17,6 +17,9 @@
 //   tegund    "stemning" = video sem er ekki bucket list atriði (birtist bara í video-yfirlitinu)
 //   glosur    stuttar athugasemdir
 //   mynd      mynd sem bakgrunnur í „Ár í hnotskurn“, t.d. "videos/zakynthos/utgafa/cover.jpg" (valkvætt)
+//             (er líka forsíðumynd myndbandsins á index.html)
+//   myndband  slóð á myndband sem spilast á síðunni, t.d. "videos/bahamas/reel.mp4" (valkvætt)
+//   myndir    listi af myndum sem birtast undir atriðinu, t.d. ["videos/bahamas/1.jpg"] (valkvætt)
 //
 // Lesið úr Google Drive (VIDEO/Ferðir) og Instagram-niðurhali 20. des 2026.
 // Allt staðfest af Alexander 20. des 2026.

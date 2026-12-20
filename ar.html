@@ -126,11 +126,9 @@ function build(Y){
     const topCat = Object.entries(cats).sort((a,b) => b[1]-a[1])[0];
     const cost = done.reduce((s,d) => s + (d.kostnadur||0), 0);
     const vids = done.filter(d => d.video === "birt").length;
-    const likes = done.reduce((s,d) => s + (d.likes||0), 0);
     S.push(`<p class="k">Í tölum</p><div class="rows">
       <div class="row"><span>Staðir</span><b>${places}</b></div>
       <div class="row"><span>Video birt</span><b>${vids}</b></div>
-      ${likes ? `<div class="row"><span>Likes á Instagram</span><b>${likes}</b></div>` : ""}
       ${topCat ? `<div class="row"><span>Uppáhalds flokkur</span><b>${esc(topCat[0])}</b></div>` : ""}
       ${cost ? `<div class="row"><span>Fjárfest í minningum</span><b>${kr(cost)}</b></div>` : ""}
     </div>`);
