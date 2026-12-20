@@ -142,9 +142,9 @@ window.BUCKET = [
   },
 
   // ───────── Á eftir ─────────
-  { id: "snorkl-hahyrningar", titill: "Snorkla með háhyrningum", flokkur: "Ævintýri", stada: "planad",
+  { id: "snorkl-hahyrningar", titill: "Snorkla með háhyrningum", flokkur: "Ævintýri", stada: "draumur",
     stadur: { nafn: "Skjervøy, Noregi", lat: 70.028, lng: 20.966 }, video: "birt",
-    glosur: "1. tilraun 6.–9. nóv 2026 ❌: skítaveður og engir háhyrningar. Reel „Synda með Killer Whales❌“ birt 18. nóv. Tímabilið er nóv–jan." },
+    glosur: "1. tilraun 6.–9. nóv 2026 ❌: skítaveður og engir háhyrningar. Reel „Synda með Killer Whales❌“ birt 18. nóv. Tímabilið er nóv–jan. Reyni aftur síðar." },
   { id: "hvitahakarl", titill: "Cage dive með hvítháfi", flokkur: "Ævintýri", stada: "draumur",
     stadur: { nafn: "Port Lincoln, Ástralíu", lat: -34.72, lng: 135.86 }, video: "ekkert",
     glosur: "Má sameina Ástralíuferðinni. Gansbaai í Suður-Afríku er hinn klassíski staðurinn." },

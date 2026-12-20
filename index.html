@@ -212,7 +212,7 @@ const likes = D.reduce((s,d) => s + (d.likes||0), 0);
 document.getElementById("progress").innerHTML = [
   `<div><div class="big">${done.length}<small> / ${D.length}</small></div><div class="lbl">atriði klárað · ${pct}%</div><div class="track"><i style="--w:${pct}%"></i></div></div>`,
   `<div><div class="big">${done.filter(d => (d.dags||"").startsWith(yr)).length}</div><div class="lbl">klárað ${yr}</div></div>`,
-  `<div><div class="big">${D.filter(d => d.stada==="planad").length}</div><div class="lbl">planað næst</div></div>`,
+  `<div><div class="big">${D.length - D.filter(d => d.stada==="lokid").length}</div><div class="lbl">eftir á listanum</div></div>`,
   `<div><div class="big">${ALL.filter(d => d.video==="birt").length}</div><div class="lbl">video birt</div></div>`,
 ].join("");
 const last = done.map(d => d.dags||"").filter(Boolean).sort().pop();
