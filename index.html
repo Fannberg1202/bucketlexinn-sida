@@ -127,7 +127,7 @@
   .dm.pic{padding:0;background:var(--ink)}
   .dm.pic img,.dm.pic video{width:100%;height:100%;max-height:calc(100dvh - 28px);object-fit:cover;display:block}
   .dm.pic{min-height:420px}
-  .dm.pic img.big{position:absolute;inset:0;object-fit:contain}
+  .dm.pic .big{position:absolute;inset:0;object-fit:contain}
   .dt{padding:30px 30px 28px;display:flex;flex-direction:column;gap:14px;min-width:0}
   .x{position:absolute;right:12px;top:12px;z-index:2;width:38px;height:38px;border:0;border-radius:50%;background:#fff;cursor:pointer;font-size:22px;line-height:1;box-shadow:0 2px 10px rgba(20,33,61,.25)}
   .badge{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:color-mix(in srgb,var(--c) 78%,#000)}
@@ -145,7 +145,7 @@
   .shots{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory}
   .shots button{position:relative;flex:none;width:84px;height:84px;padding:0;border:2.5px solid transparent;border-radius:12px;overflow:hidden;background:var(--ink);cursor:pointer;scroll-snap-align:start}
   .shots button.on{border-color:var(--c)}
-  .shots img{width:100%;height:100%;object-fit:cover;display:block}
+  .shots img,.shots video{width:100%;height:100%;object-fit:cover;display:block}
   .play{position:absolute;inset:0;display:grid;place-items:center;background:rgba(20,33,61,.3)}
   .play::after{content:"";border-left:16px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:4px}
   .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:6px}
@@ -168,7 +168,7 @@
     .dm{min-height:0;padding:24px} .dm svg{width:170px}
     .dm.pic{min-height:0}
     .dm.pic img,.dm.pic video{max-height:46dvh}
-    .dm.pic img.big{position:static}
+    .dm.pic .big{position:static}
     .dt{padding:22px 20px 22px}
   }
   @media (prefers-reduced-motion:reduce){
@@ -398,7 +398,7 @@ function open(id, drawn){
     <h2 id="dlg-h">${esc(d.titill)}</h2>
     <div class="facts">${d.stadur?.nafn ? `<span>${esc(d.stadur.nafn)}</span>` : ""}${d.dags ? `<span>${dn ? "" : "Áætlað "}${esc(fdate(d.dags))}</span>` : ""}</div>
     ${d.glosur ? `<p class="say">${esc(d.glosur)}</p>` : ""}
-    ${Array.isArray(d.myndir) && d.myndir.length ? `<div class="shots">${(d.mynd || d.myndband ? [`<button type="button" class="on" data-main="1" aria-label="${d.myndband ? "Sýna myndbandið" : "Sýna forsíðumyndina"}">${d.mynd ? `<img src="${esc(d.mynd)}" alt="">` : ""}${d.myndband ? `<span class="play" aria-hidden="true"></span>` : ""}</button>`] : []).concat(d.myndir.map((m,i) => `<button type="button" data-src="${esc(m)}" aria-label="Sýna mynd ${i+1}"><img src="${esc(m)}" alt="" loading="lazy"></button>`)).join("")}</div>` : ""}
+    ${Array.isArray(d.myndir) && d.myndir.length ? `<div class="shots">${(d.mynd || d.myndband ? [`<button type="button" class="on" data-main="1" aria-label="${d.myndband ? "Sýna myndbandið" : "Sýna forsíðumyndina"}">${d.mynd ? `<img src="${esc(d.mynd)}" alt="">` : ""}${d.myndband ? `<span class="play" aria-hidden="true"></span>` : ""}</button>`] : []).concat(d.myndir.map((m,i) => /\.(mp4|webm)$/i.test(m) ? `<button type="button" data-src="${esc(m)}" data-vid="1" aria-label="Spila myndband ${i+1}"><video src="${esc(m)}#t=0.5" muted playsinline preload="metadata"></video><span class="play" aria-hidden="true"></span></button>` : `<button type="button" data-src="${esc(m)}" aria-label="Sýna mynd ${i+1}"><img src="${esc(m)}" alt="" loading="lazy"></button>`)).join("")}</div>` : ""}
     ${hasLoc(d) ? `<div class="loc"><canvas id="lc" aria-hidden="true"></canvas><i></i></div>` : ""}
     ${dn || vi > 0 ? `<ol class="vs" aria-label="Video: ${VIDLBL[d.video||"ekkert"].toLowerCase()}">${["Tekið upp","Klippt","Birt"].map((l,i) => `<li class="${vi>=i+1?"on":""}">${l}</li>`).join("")}</ol>` : ""}
     <div class="acts">${d.instagram ? `<a href="${esc(d.instagram)}" target="_blank" rel="noopener">Horfa á Instagram</a>` : ""}${drawn ? `<button type="button" class="again">Draga annan</button>` : ""}</div>
@@ -414,13 +414,15 @@ dlg.addEventListener("click", e => {
   if (e.target === dlg || e.target.closest(".x")) return dlg.close();
   if (e.target.closest(".again")) return draw();
   const t = e.target.closest(".shots button"); if (!t) return;
-  const dm = dlg.querySelector(".dm"), v = dm.querySelector("video"); let big = dm.querySelector("img.big");
+  const dm = dlg.querySelector(".dm"), v = dm.querySelector("video:not(.big)"); dm.querySelector(".big")?.remove(); let big = null;
   dlg.querySelectorAll(".shots button").forEach(b => b.classList.toggle("on", b === t));
-  if (t.dataset.main){ big?.remove(); dm.querySelectorAll(":scope > *").forEach(el => el.hidden = false); if (v && !REDUCED) v.play().catch(()=>{}); return; }
+  if (t.dataset.main){ dm.querySelectorAll(":scope > *").forEach(el => el.hidden = false); if (v && !REDUCED) v.play().catch(()=>{}); return; }
   v?.pause(); dm.querySelectorAll(":scope > *:not(.big)").forEach(el => el.hidden = true);
-  if (!big){ big = document.createElement("img"); big.className = "big"; dm.appendChild(big); } big.src = t.dataset.src; big.alt = dlg.querySelector("#dlg-h").textContent;
+  big = document.createElement(t.dataset.vid ? "video" : "img"); big.className = "big"; big.src = t.dataset.src;
+  if (t.dataset.vid){ big.controls = true; big.playsInline = true; big.loop = true; } else big.alt = dlg.querySelector("#dlg-h").textContent;
+  dm.appendChild(big); if (t.dataset.vid) big.play().catch(()=>{});
 });
-dlg.addEventListener("close", () => { dlg.querySelector("video")?.pause(); });
+dlg.addEventListener("close", () => { dlg.querySelectorAll("video").forEach(v => v.pause()); });
 
 /* ── Atburðir ── */
 function refresh(){ drawTools(); $("tiles").hidden = S.view !== "flisar"; $("kort").hidden = S.view !== "kort"; S.view === "flisar" ? drawTiles() : drawMap(); }

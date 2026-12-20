@@ -19,7 +19,7 @@
 //   mynd      mynd sem bakgrunnur í „Ár í hnotskurn“, t.d. "videos/zakynthos/utgafa/cover.jpg" (valkvætt)
 //             (er líka forsíðumynd myndbandsins á index.html)
 //   myndband  slóð á myndband sem spilast á síðunni, t.d. "media/bahamas/reel.mp4" (valkvætt)
-//   myndir    listi af myndum sem birtast undir atriðinu, t.d. ["media/bahamas/1.jpg"] (valkvætt)
+//   myndir    listi af myndum (og myndböndum, .mp4) sem birtast undir atriðinu, t.d. ["media/bahamas/1.jpg"] (valkvætt)
 //
 // Lesið úr Google Drive (VIDEO/Ferðir) og Instagram-niðurhali 20. des 2026.
 // Allt staðfest af Alexander 20. des 2026.
@@ -69,6 +69,7 @@ window.BUCKET = [
   },
   {
     id: "fallhlifarstokk",
+    mynd: "media/fallhlifarstokk/cover.jpg", myndband: "media/fallhlifarstokk/reel.mp4", myndir: ["media/fallhlifarstokk/1.jpg", "media/fallhlifarstokk/2.jpg"],
     titill: "Fallhlífarstökk",
     flokkur: "Ævintýri",
     stada: "lokid",
@@ -93,6 +94,7 @@ window.BUCKET = [
   },
   {
     id: "puffin-run",
+    mynd: "media/puffin-run/cover.jpg", myndband: "media/puffin-run/reel.mp4", myndir: ["media/puffin-run/1.jpg", "media/puffin-run/2.jpg", "media/puffin-run/3.mp4"],
     titill: "Puffin Run",
     flokkur: "Áskorun",
     stada: "lokid",
@@ -103,6 +105,7 @@ window.BUCKET = [
   },
   {
     id: "skotvopnaleyfi",
+    mynd: "media/skotvopnaleyfi/cover.jpg", myndband: "media/skotvopnaleyfi/reel.mp4", myndir: ["media/skotvopnaleyfi/1.jpg", "media/skotvopnaleyfi/2.jpg", "media/skotvopnaleyfi/3.jpg"],
     titill: "Skotvopnaleyfi",
     flokkur: "Lærdómur",
     stada: "lokid",
@@ -126,6 +129,7 @@ window.BUCKET = [
   },
   {
     id: "ganga-thorsmork",
+    mynd: "media/ganga-thorsmork/cover.jpg", myndband: "media/ganga-thorsmork/reel.mp4", myndir: ["media/ganga-thorsmork/1.jpg", "media/ganga-thorsmork/2.jpg", "media/ganga-thorsmork/3.mp4"],
     titill: "Fimmvörðuháls",
     flokkur: "Áskorun",
     stada: "lokid",
@@ -160,7 +164,7 @@ window.BUCKET = [
   },
 
   // ───────── Á eftir ─────────
-  { id: "snorkl-hahyrningar", titill: "Snorkla með háhyrningum", flokkur: "Ævintýri", stada: "draumur",
+  { id: "snorkl-hahyrningar", mynd: "media/snorkl-hahyrningar/cover.jpg", myndband: "media/snorkl-hahyrningar/reel.mp4", myndir: ["media/snorkl-hahyrningar/1.jpg", "media/snorkl-hahyrningar/2.jpg", "media/snorkl-hahyrningar/3.jpg"], titill: "Snorkla með háhyrningum", flokkur: "Ævintýri", stada: "draumur",
     stadur: { nafn: "Skjervøy, Noregi", lat: 70.028, lng: 20.966 }, video: "birt",
     glosur: "1. tilraun 6.–9. nóv 2026 ❌: skítaveður og engir háhyrningar. Reel „Synda með Killer Whales❌“ birt 18. nóv. Tímabilið er nóv–jan. Reyni aftur síðar." },
   { id: "hvitahakarl", titill: "Cage dive með hvítháfi", flokkur: "Ævintýri", stada: "draumur",
