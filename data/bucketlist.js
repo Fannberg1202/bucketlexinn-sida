@@ -131,7 +131,7 @@ window.BUCKET = [
   },
   {
     id: "ganga-thorsmork",
-    mynd: "media/ganga-thorsmork/cover.jpg", myndband: "media/ganga-thorsmork/reel.mp4", myndir: ["media/ganga-thorsmork/1.jpg", "media/ganga-thorsmork/2.jpg", "media/ganga-thorsmork/3.mp4"],
+    mynd: "media/ganga-thorsmork/cover.jpg", myndband: "media/ganga-thorsmork/reel.mp4", myndir: ["media/ganga-thorsmork/4.jpg", "media/ganga-thorsmork/5.jpg", "media/ganga-thorsmork/6.jpg", "media/ganga-thorsmork/7.jpg", "media/ganga-thorsmork/8.jpg", "media/ganga-thorsmork/9.jpg", "media/ganga-thorsmork/10.jpg", "media/ganga-thorsmork/1.jpg", "media/ganga-thorsmork/11.jpg", "media/ganga-thorsmork/12.jpg", "media/ganga-thorsmork/13.jpg", "media/ganga-thorsmork/14.jpg", "media/ganga-thorsmork/15.jpg", "media/ganga-thorsmork/16.jpg", "media/ganga-thorsmork/17.jpg", "media/ganga-thorsmork/18.jpg", "media/ganga-thorsmork/19.jpg", "media/ganga-thorsmork/20.jpg", "media/ganga-thorsmork/21.mp4", "media/ganga-thorsmork/22.mp4", "media/ganga-thorsmork/23.mp4", "media/ganga-thorsmork/3.mp4"],
     titill: "Fimmvörðuháls",
     flokkur: "Áskorun",
     stada: "lokid",
