@@ -18,6 +18,8 @@
 //   glosur    stuttar athugasemdir
 //   mynd      mynd sem bakgrunnur í „Ár í hnotskurn“, t.d. "videos/zakynthos/utgafa/cover.jpg" (valkvætt)
 //             (er líka forsíðumynd myndbandsins á index.html)
+//   saga      lengri texti sem birtist þegar atriðið er opnað (valkvætt)
+//   textar    texti með einstökum myndum/myndböndum: { "media/x/1.jpg": "…" } (valkvætt)
 //   myndband  slóð á myndband sem spilast á síðunni, t.d. "media/bahamas/reel.mp4" (valkvætt)
 //   myndir    listi af myndum (og myndböndum, .mp4) sem birtast undir atriðinu, t.d. ["media/bahamas/1.jpg"] (valkvætt)
 //

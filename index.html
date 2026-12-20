@@ -136,6 +136,8 @@
   .dt h2{font-size:clamp(26px,3vw,38px);line-height:1.05;padding-right:34px}
   .facts{display:flex;flex-wrap:wrap;gap:2px 18px;color:var(--mut);font-size:15px}
   .say{margin:0;font-size:18px;line-height:1.45}
+  .saga p{margin:0 0 10px;color:#33415c} .saga p:last-child{margin:0}
+  .capt{margin:-4px 0 0;font-size:15px;color:var(--mut)}
   .loc{border-radius:12px;overflow:hidden;background:var(--sea);position:relative}
   .loc canvas{display:block;width:100%;height:auto}
   .loc i{position:absolute;left:50%;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:var(--c);border:2.5px solid #fff;box-shadow:0 1px 4px rgba(20,33,61,.4)}
@@ -240,7 +242,7 @@
 <footer>
   <div class="wrap">
     <span><b>BucketLexinn</b> &nbsp; Síðast klárað <span id="updated"></span></span>
-    <span><a href="https://www.instagram.com/bucketlexinn/" target="_blank" rel="noopener">Instagram</a><a href="ar.html">Ár í hnotskurn</a></span>
+    <span><a href="https://www.instagram.com/bucketlexinn/" target="_blank" rel="noopener">Instagram</a><a href="ar.html">Ár í hnotskurn</a><a href="admin.html">Stjórnborð</a></span>
   </div>
 </footer>
 
@@ -392,13 +394,16 @@ function open(id, drawn){
   const k = cat(d), dn = isDone(d), vi = VID.indexOf(d.video||"ekkert");
   const media = d.myndband ? `<div class="dm pic"><video src="${esc(d.myndband)}"${d.mynd?` poster="${esc(d.mynd)}"`:""} controls playsinline muted loop></video></div>`
     : d.mynd ? `<div class="dm pic"><img src="${esc(d.mynd)}" alt="${esc(d.titill)}"></div>` : `<div class="dm${dn?"":" todo"}" style="--rot:${rot(d)}deg">${stamp(d)}</div>`;
+  const mainCap = d.textar?.[d.myndband] || d.textar?.[d.mynd] || ""; dlg.dataset.id = d.id;
   dlg.style.setProperty("--c", k.c);
   dlg.innerHTML = `<button type="button" class="x" aria-label="Loka">×</button><div class="d">${media}<div class="dt">
     <span class="badge${dn?"":" todo"}">${dn ? "Búið" : d.stada==="planad" ? "Planað" : "Draumur"}, ${esc((d.flokkur||"").toLowerCase())}</span>
     <h2 id="dlg-h">${esc(d.titill)}</h2>
     <div class="facts">${d.stadur?.nafn ? `<span>${esc(d.stadur.nafn)}</span>` : ""}${d.dags ? `<span>${dn ? "" : "Áætlað "}${esc(fdate(d.dags))}</span>` : ""}</div>
     ${d.glosur ? `<p class="say">${esc(d.glosur)}</p>` : ""}
+    ${d.saga ? `<div class="saga">${String(d.saga).split(/\n\s*\n/).map(x => `<p>${esc(x.trim()).replace(/\n/g,"<br>")}</p>`).join("")}</div>` : ""}
     ${Array.isArray(d.myndir) && d.myndir.length ? `<div class="shots">${(d.mynd || d.myndband ? [`<button type="button" class="on" data-main="1" aria-label="${d.myndband ? "Sýna myndbandið" : "Sýna forsíðumyndina"}">${d.mynd ? `<img src="${esc(d.mynd)}" alt="">` : ""}${d.myndband ? `<span class="play" aria-hidden="true"></span>` : ""}</button>`] : []).concat(d.myndir.map((m,i) => /\.(mp4|webm)$/i.test(m) ? `<button type="button" data-src="${esc(m)}" data-vid="1" aria-label="Spila myndband ${i+1}"><video src="${esc(m)}#t=0.5" muted playsinline preload="metadata"></video><span class="play" aria-hidden="true"></span></button>` : `<button type="button" data-src="${esc(m)}" aria-label="Sýna mynd ${i+1}"><img src="${esc(m)}" alt="" loading="lazy"></button>`)).join("")}</div>` : ""}
+    <p class="capt" id="capt"${mainCap ? "" : " hidden"}>${esc(mainCap)}</p>
     ${hasLoc(d) ? `<div class="loc"><canvas id="lc" aria-hidden="true"></canvas><i></i></div>` : ""}
     ${dn || vi > 0 ? `<ol class="vs" aria-label="Video: ${VIDLBL[d.video||"ekkert"].toLowerCase()}">${["Tekið upp","Klippt","Birt"].map((l,i) => `<li class="${vi>=i+1?"on":""}">${l}</li>`).join("")}</ol>` : ""}
     <div class="acts">${d.instagram ? `<a href="${esc(d.instagram)}" target="_blank" rel="noopener">Horfa á Instagram</a>` : ""}${drawn ? `<button type="button" class="again">Draga annan</button>` : ""}</div>
@@ -416,6 +421,7 @@ dlg.addEventListener("click", e => {
   const t = e.target.closest(".shots button"); if (!t) return;
   const dm = dlg.querySelector(".dm"), v = dm.querySelector("video:not(.big)"); dm.querySelector(".big")?.remove(); let big = null;
   dlg.querySelectorAll(".shots button").forEach(b => b.classList.toggle("on", b === t));
+  { const it = byId[dlg.dataset.id], cp = t.dataset.main ? (it.textar?.[it.myndband] || it.textar?.[it.mynd]) : it.textar?.[t.dataset.src], el = $("capt"); el.textContent = cp || ""; el.hidden = !cp; }
   if (t.dataset.main){ dm.querySelectorAll(":scope > *").forEach(el => el.hidden = false); if (v && !REDUCED) v.play().catch(()=>{}); return; }
   v?.pause(); dm.querySelectorAll(":scope > *:not(.big)").forEach(el => el.hidden = true);
   big = document.createElement(t.dataset.vid ? "video" : "img"); big.className = "big"; big.src = t.dataset.src;
