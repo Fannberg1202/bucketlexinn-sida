@@ -208,7 +208,7 @@ async function byrja() {
   // ---------- sjór, eyja, fjara ----------
   const sjorEfni = new THREE.MeshBasicMaterial({ color: "#b0d7e1" });   // ólýst, í sama lit og síðan
   const sjor = new THREE.Mesh(new THREE.PlaneGeometry(500, 500), sjorEfni); sjor.rotation.x = -Math.PI / 2; sjor.position.y = -.62; scene.add(sjor);
-  const RX = 17.2, RZ = 9.9, EZ = -.2;
+  const RX = 19.2, RZ = 10.6, EZ = -.2;
   const lina = (k) => { const s = new THREE.Shape(); for (let i = 0; i <= 72; i++) { const a = i / 72 * Math.PI * 2, r = (1 + .07 * Math.sin(3 * a + 1) + .045 * Math.sin(5 * a + .5) + .02 * Math.sin(9 * a)) * k, x = RX * r * Math.cos(a), y = RZ * r * Math.sin(a); i ? s.lineTo(x, y) : s.moveTo(x, y); } return s; };
   const eyjaGeo = (k, dypt) => { const g = new THREE.ExtrudeGeometry(lina(k), { depth: dypt, bevelEnabled: false }); g.rotateX(-Math.PI / 2); return g; };
   const gras = moskvi(world, eyjaGeo(1, .5), efni("#a8cf9e"), 0, -.5, EZ, false);
@@ -243,16 +243,16 @@ async function byrja() {
 
   // ---------- viti á skeri, klettar ----------
   const grjot = efni("#93a0a8", { flatShading: true });
-  const sker = moskvi(world, new THREE.IcosahedronGeometry(1.9, 1), grjot, 17.8, -.75, 9.2); sker.scale.set(1.2, .5, 1);
-  const viti = new THREE.Group(); viti.position.set(17.8, .05, 9.2); world.add(viti);
+  const sker = moskvi(world, new THREE.IcosahedronGeometry(1.9, 1), grjot, 19.4, -.75, 10.4); sker.scale.set(1.2, .5, 1);
+  const viti = new THREE.Group(); viti.position.set(19.4, .05, 10.4); world.add(viti);
   moskvi(viti, new THREE.CylinderGeometry(.42, .6, 2.6, 12), "#fffdf6", 0, 1.3, 0); moskvi(viti, new THREE.CylinderGeometry(.5, .54, .5, 12), "#d2453a", 0, 1.35, 0);
   moskvi(viti, new THREE.CylinderGeometry(.36, .36, .46, 12), gler("#fff3c4", "#ffe08a", 3), 0, 2.85, 0, false); moskvi(viti, new THREE.ConeGeometry(.5, .5, 12), "#d2453a", 0, 3.33, 0);
   const vitaLjos = new THREE.PointLight("#ffe2a0", 0, 16, 1.5); vitaLjos.position.set(0, 2.9, 0); viti.add(vitaLjos);
-  [[-18.4, 7.6, 1.2], [-16.8, 9.6, .8], [-19.4, -3, .9], [19.4, -5, 1.1]].forEach(([x, z, r]) => { const k = moskvi(world, new THREE.IcosahedronGeometry(r, 0), grjot, x, -.6, z); k.scale.y = .6; k.rotation.y = x; });
+  [[-20.4, 8.2, 1.2], [-18.6, 10.4, .8], [-21.4, -3, .9], [21.2, -5, 1.1]].forEach(([x, z, r]) => { const k = moskvi(world, new THREE.IcosahedronGeometry(r, 0), grjot, x, -.6, z); k.scale.y = .6; k.rotation.y = x; });
 
   // ---------- tré og ljósastaurar ----------
   const greni = efni("#5f8f6b", { flatShading: true }), lauf = efni("#8fbf86", { flatShading: true });
-  [[-13.4, -4.2, 1], [-11.6, -6.4, 1.25], [-14.6, -2, .85], [-4.6, -8.2, 1.1], [1.4, -8.8, .9], [10.6, -6.6, 1.15], [13.2, -4.6, 1], [14.6, -2.2, .85], [4, -8.3, 1], [-9.4, -7.2, .9]].forEach(([x, z, s]) => {
+  [[-14.2, -4.4, 1], [-12.6, -6.4, 1.25], [-16.4, -.6, .85], [-6.6, -8.4, 1.1], [0, -9.4, .9], [12.4, -6.4, 1.15], [14.6, -3.8, 1], [16.4, -.4, .85], [6.6, -8.6, 1], [-10.2, -7.6, .9]].forEach(([x, z, s]) => {
     kassi(world, .16 * s, .5 * s, .16 * s, "#6b5138", x, .25 * s, z); moskvi(world, new THREE.ConeGeometry(.7 * s, 1.5 * s, 6), greni, x, 1.15 * s, z); moskvi(world, new THREE.ConeGeometry(.5 * s, 1.1 * s, 6), greni, x, 1.9 * s, z); });
   [[-6.6, 6.2, 1], [6.6, 6.2, 1], [-9.8, 7, .85], [9.9, 6.9, .9], [-3.6, 8.6, .8], [3.8, 8.5, .8]].forEach(([x, z, s]) => { kassi(world, .14, 1.1 * s, .14, "#6b5138", x, .55 * s, z); moskvi(world, new THREE.IcosahedronGeometry(.75 * s, 1), lauf, x, 1.5 * s, z); });
   const staurLjos = [];
@@ -269,7 +269,7 @@ async function byrja() {
 
   // ----- HAGPLAN: græn matvörubúð með innkaupakerru á þakinu (litir, letur og kerrumerki af hagplan.is) -----
   {
-    const S = .5, g = nyttHus("hagplan", -12.7, 1.5, S, 4.2, 5.9, 3.4), FR = 1.7;
+    const S = .7, g = nyttHus("hagplan", -15.1, 4.0, S, 4.2, 5.9, 3.4), FR = 1.7;
     kassi(g, 4.2, 3.4, 3.4, "#a8c5a0", 0, 1.7, 0); kassi(g, 4.5, .22, 3.7, "#3d6a4b", 0, 3.51, 0); kassi(g, 4.22, .5, .1, "#4a7c59", 0, 2.02, FR + .02, false);
     const tex = strigi(760, 150, (c, w, h) => { c.fillStyle = "#4a7c59"; c.fillRect(0, 0, w, h);
       c.save(); c.translate(48, 26); c.scale(4, 4); c.strokeStyle = "#fff"; c.lineWidth = 2.2; c.lineCap = c.lineJoin = "round";
@@ -295,7 +295,7 @@ async function byrja() {
   }
   // ----- TALNATORG: blátt og hvítt gagnasafn með súluriti á þakinu (litir, letur og merki af talnatorg.is) -----
   {
-    const S = .28, g = nyttHus("talnatorg", -7.7, -3.3, S, 3.8, 7.0, 3.4), FR = 1.7;
+    const S = .4, g = nyttHus("talnatorg", -8.9, -3.6, S, 3.8, 7.0, 3.4), FR = 1.7;
     kassi(g, 3.8, 4.3, 3.4, "#eef4fb", 0, 2.15, 0); kassi(g, 4.1, .22, 3.7, "#14181f", 0, 4.41, 0);
     const BLATT = ["#174f8f", "#6d9fd6", "#a9c8ea", "#3a7cc4"];
     BLATT.forEach((c, i) => kassi(g, .56, .56, .06, gler(c, c, i % 2 ? .8 : 0), -1.2 + i * .8, 3.75, FR + .03, false));
@@ -310,7 +310,7 @@ async function byrja() {
   }
   // ----- GLENS: dökkur spilasalur með teningum, ljósaseríu og fígúrunum fyrir utan (litir, letur og fígúrur úr glens-site) -----
   {
-    const S = .08, g = nyttHus("glens", -2.75, -5.0, S, 4.2, 5.6, 4.6), FR = 1.7;
+    const S = .1, g = nyttHus("glens", -3.3, -5.3, S, 4.2, 5.6, 4.6), FR = 1.7;
     kassi(g, 4.2, 3.9, 3.4, "#1E1F26", 0, 1.95, 0); kassi(g, 4.5, .24, 3.7, "#F26B3A", 0, 4.02, 0);
     const tex = strigi(760, 170, (c, w, h) => { c.fillStyle = "#141418"; c.fillRect(0, 0, w, h); c.fillStyle = "#F26B3A"; c.font = "900 132px Nunito"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText("Glens", w / 2, h / 2 + 9); });
     skilti(g, tex, 3.9, .87, 0, 3.12, FR, "#141418", 1);
@@ -331,7 +331,7 @@ async function byrja() {
   }
   // ----- HÚS OG VIÐHALD: hús með rauðu þaki, vinnupöllum og krana (litir og merki af husogvidhald.is) -----
   {
-    const S = -.08, g = nyttHus("husvidhald", 2.75, -5.0, S, 4.4, 6.0, 3.2), FR = 1.6;
+    const S = -.1, g = nyttHus("husvidhald", 3.3, -5.3, S, 4.4, 6.0, 3.2), FR = 1.6;
     kassi(g, 3.9, 3.0, 3.2, "#f2f1ef", 0, 1.5, 0); kassi(g, 3.92, .5, 3.22, "#6e6e6e", 0, .25, 0, false);
     const th = new THREE.Shape(); th.moveTo(-2.15, 0); th.lineTo(2.15, 0); th.lineTo(0, 1.5); th.closePath();
     moskvi(g, new THREE.ExtrudeGeometry(th, { depth: 3.5, bevelEnabled: false }), "#8c2f2a", 0, 3.0, -1.75);
@@ -352,7 +352,7 @@ async function byrja() {
   }
   // ----- HÖNNUN & EFTIRLIT: hvít teiknistofa með rauða hjálminn á þakinu (litir og merki af honnunogeftirlit.is) -----
   {
-    const S = -.28, g = nyttHus("honnun", 7.7, -3.3, S, 4.0, 5.3, 3.2), FR = 1.6;
+    const S = -.4, g = nyttHus("honnun", 8.9, -3.6, S, 4.0, 5.3, 3.2), FR = 1.6;
     kassi(g, 4.0, 3.7, 3.2, "#ffffff", 0, 1.85, 0); kassi(g, 4.3, .2, 3.5, "#111111", 0, 3.8, 0); kassi(g, 4.02, .22, 3.22, "#cc0a1c", 0, .11, 0, false);
     const logoTex = strigi(760, 194, (c, w, h) => { c.fillStyle = "#fff"; c.fillRect(0, 0, w, h); });
     const im = new Image(); im.onload = () => { const c = logoTex.image.getContext("2d"); c.drawImage(im, 30, 10, 700, 175); logoTex.needsUpdate = true; breytt = true; }; im.src = "forsida/he-logo.png";
@@ -370,7 +370,7 @@ async function byrja() {
   }
   // ----- BUCKET LISTINN: dökkblá ferðaskrifstofa með turni, fána og loftbelg (litir flokkanna og letur af bucket lista-síðunni) -----
   {
-    const S = -.5, g = nyttHus("bucket", 12.7, 1.5, S, 4.6, 7.6, 3.4), FR = 1.7;
+    const S = -.7, g = nyttHus("bucket", 15.1, 4.0, S, 4.6, 7.6, 3.4), FR = 1.7;
     kassi(g, 4.2, 3.2, 3.4, "#14213d", 0, 1.6, 0); kassi(g, 4.5, .22, 3.7, "#e8452c", 0, 3.31, 0);
     kassi(g, 1.2, 1.3, 1.2, "#fffdf6", -1.35, 4.05, -.9); kassi(g, 1.4, .45, 1.4, gler("#c5e2e8", "#ffd98a", 1.4), -1.35, 4.5, -.9, false); kassi(g, 1.5, .14, 1.5, "#e8452c", -1.35, 4.8, -.9);
     kassi(g, .07, 1.5, .07, "#fffdf6", -1.35, 5.6, -.9); const fani = flotur(g, .85, .52, new THREE.MeshStandardMaterial({ color: "#e8452c", side: THREE.DoubleSide }), -.9, 6.08, -.9); fani.rotation.y = -S; fani.castShadow = true;
@@ -417,7 +417,7 @@ async function byrja() {
   }
 
   // ---------- stærð: allt hverfið í mynd ----------
-  const hornin = []; for (const x of [-18.6, 18.6]) for (const y of [0, 7.2]) for (const z of [-8.6, 12.6]) hornin.push(new THREE.Vector3(x, y, z));
+  const hornin = []; for (const x of [-20.6, 20.6]) for (const y of [0, 7.2]) for (const z of [-8.8, 12.8]) hornin.push(new THREE.Vector3(x, y, z));
   const tolvuSnid = matchMedia("(min-width: 800px)");
   function staerd() {
     const W = breidd.clientWidth, H = breidd.clientHeight; renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.setSize(W, H, false);
