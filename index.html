@@ -229,8 +229,15 @@ async function byrja() {
 
   // ---------- torg, gosbrunnur, stígur, bryggja, bátur ----------
   const TZ = 2.4;
-  moskvi(world, new THREE.CylinderGeometry(4.7, 4.7, .08, 48), "#f3e2b3", 0, .04, TZ, false);
-  moskvi(world, new THREE.CylinderGeometry(3.2, 3.2, .1, 48), "#fbf1d2", 0, .05, TZ, false);
+  // hringtorg: gangstétt, malbik, miðeyja með gosbrunninum; vegir að húsunum koma á eftir húsunum
+  const VEGUR = efni("#5f6873"), STETT = efni("#e6dcc2");
+  const R_STETT = 5.2, R_VEGUR = 4.6, R_EYJA = 2.7;
+  moskvi(world, new THREE.CylinderGeometry(R_STETT, R_STETT, .08, 64), STETT, 0, .04, TZ, false);
+  moskvi(world, new THREE.CylinderGeometry(R_VEGUR, R_VEGUR, .1, 64), VEGUR, 0, .05, TZ, false);
+  moskvi(world, new THREE.CylinderGeometry(R_EYJA + .15, R_EYJA + .15, .16, 48), "#fffdf6", 0, .08, TZ, false);
+  moskvi(world, new THREE.CylinderGeometry(R_EYJA, R_EYJA, .18, 48), "#a8cf9e", 0, .09, TZ, false);
+  for (let i = 0; i < 18; i++) { const a = i / 18 * Math.PI * 2, rm = (R_VEGUR + R_EYJA + .15) / 2;
+    const k = kassi(world, .1, .02, .5, "#f4efe2", Math.cos(a) * rm, .11, TZ + Math.sin(a) * rm, false); k.rotation.y = -a; }
   moskvi(world, new THREE.CylinderGeometry(1.15, 1.25, .4, 20), "#fffdf6", 0, .25, TZ);
   moskvi(world, new THREE.CylinderGeometry(.95, .95, .06, 20), gler("#7fc4d6", "#7fd6ff", .5), 0, .44, TZ, false);
   moskvi(world, new THREE.CylinderGeometry(.14, .2, 1, 8), "#fffdf6", 0, .9, TZ); moskvi(world, new THREE.SphereGeometry(.26, 12, 8), "#d2453a", 0, 1.5, TZ);
@@ -254,9 +261,9 @@ async function byrja() {
   const greni = efni("#5f8f6b", { flatShading: true }), lauf = efni("#8fbf86", { flatShading: true });
   [[-14.2, -4.4, 1], [-12.6, -6.4, 1.25], [-16.4, -.6, .85], [-6.6, -8.4, 1.1], [0, -9.4, .9], [12.4, -6.4, 1.15], [14.6, -3.8, 1], [16.4, -.4, .85], [6.6, -8.6, 1], [-10.2, -7.6, .9]].forEach(([x, z, s]) => {
     kassi(world, .16 * s, .5 * s, .16 * s, "#6b5138", x, .25 * s, z); moskvi(world, new THREE.ConeGeometry(.7 * s, 1.5 * s, 6), greni, x, 1.15 * s, z); moskvi(world, new THREE.ConeGeometry(.5 * s, 1.1 * s, 6), greni, x, 1.9 * s, z); });
-  [[-6.6, 6.2, 1], [6.6, 6.2, 1], [-9.8, 7, .85], [9.9, 6.9, .9], [-3.6, 8.6, .8], [3.8, 8.5, .8]].forEach(([x, z, s]) => { kassi(world, .14, 1.1 * s, .14, "#6b5138", x, .55 * s, z); moskvi(world, new THREE.IcosahedronGeometry(.75 * s, 1), lauf, x, 1.5 * s, z); });
+  [[-6.8, 8.4, 1], [6.8, 8.4, 1], [-10.2, 7.9, .85], [10.2, 7.9, .9], [-3.4, 9.4, .8], [3.6, 9.3, .8], [-7.2, 1.2, .8], [7.2, 1.2, .85]].forEach(([x, z, s]) => { kassi(world, .14, 1.1 * s, .14, "#6b5138", x, .55 * s, z); moskvi(world, new THREE.IcosahedronGeometry(.75 * s, 1), lauf, x, 1.5 * s, z); });
   const staurLjos = [];
-  [[-3.7, 5.9], [3.7, 5.9]].forEach(([x, z]) => { const s = new THREE.Group(); s.position.set(x, 0, z); world.add(s);
+  [[-4.3, 7.0], [4.3, 7.0]].forEach(([x, z]) => { const s = new THREE.Group(); s.position.set(x, 0, z); world.add(s);
     kassi(s, .1, 2.4, .1, "#173042", 0, 1.2, 0); moskvi(s, new THREE.SphereGeometry(.2, 12, 8), gler("#fffdf6", "#ffd98a", 2.6), 0, 2.5, 0, false);
     const l = new THREE.PointLight("#ffcf87", 0, 13, 1.6); l.position.set(0, 2.4, 0); s.add(l); staurLjos.push(l); });
 
@@ -429,6 +436,15 @@ async function byrja() {
     cam.left = cx - W * ein / 2; cam.right = cx + W * ein / 2; cam.top = cy + H * ein / 2; cam.bottom = cy - H * ein / 2; cam.updateProjectionMatrix();
     breytt = true;
   }
+
+  // ---------- vegir frá hringtorginu að dyrum hvers húss ----------
+  for (const h of Object.values(hus)) { const g = h.g, snu = g.rotation.y, fr = h.d / 2 * STAERD;
+    const dx = g.position.x + Math.sin(snu) * fr, dz = g.position.z + Math.cos(snu) * fr;          // dyrnar
+    const vx = dx, vz = dz - TZ, L0 = Math.hypot(vx, vz), ux = vx / L0, uz = vz / L0;
+    const sx = ux * (R_VEGUR - .3), sz = TZ + uz * (R_VEGUR - .3), L = Math.hypot(dx - sx, dz - sz), horn = Math.atan2(dx - sx, dz - sz);
+    const st = kassi(world, 2.3, .08, L, STETT, (sx + dx) / 2, .04, (sz + dz) / 2, false); st.rotation.y = horn;
+    const v = kassi(world, 1.5, .1, L + .2, VEGUR, (sx + dx) / 2, .05, (sz + dz) / 2, false); v.rotation.y = horn;
+    for (let t = .9; t < L - .6; t += 1.1) { const k = kassi(world, .1, .02, .5, "#f4efe2", sx + (dx - sx) * t / L, .11, sz + (dz - sz) * t / L, false); k.rotation.y = horn; } }
 
   // ---------- hlekkir: snertifletir yfir húsunum, og miðar (alvöru hlekkirnir úr listanum) ----------
   const v = new THREE.Vector3();
