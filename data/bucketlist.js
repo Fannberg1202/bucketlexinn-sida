@@ -32,8 +32,7 @@ window.BUCKET = [
   {
     id: "bahamas",
     mynd: "media/bahamas/cover.jpg",
-    myndband: "media/bahamas/reel.mp4",
-    myndir: ["media/bahamas/1.jpg", "media/bahamas/2.jpg", "media/bahamas/3.jpg", "media/bahamas/7.jpg", "media/bahamas/8.jpg", "media/bahamas/9.jpg", "media/bahamas/5.jpg", "media/bahamas/6.jpg", "media/bahamas/11.jpg", "media/bahamas/12.jpg", "media/bahamas/15.jpg", "media/bahamas/17.jpg", "media/bahamas/18.jpg", "media/bahamas/16.jpg", "media/bahamas/4.mp4", "media/bahamas/10.mp4", "media/bahamas/13.mp4", "media/bahamas/14.mp4"],
+    myndir: ["media/bahamas/2.jpg", "media/bahamas/11.jpg", "media/bahamas/9.jpg", "media/bahamas/5.jpg", "media/bahamas/15.jpg", "media/bahamas/6.jpg", "media/bahamas/16.jpg"],
     titill: "Ferð til Bahamas",
     flokkur: "Ferðalög",
     stada: "lokid",
@@ -46,8 +45,7 @@ window.BUCKET = [
   {
     id: "hakarlar",
     mynd: "media/hakarlar/cover.jpg",
-    myndband: "media/hakarlar/reel.mp4",
-    myndir: ["media/hakarlar/2.jpg", "media/hakarlar/6.jpg", "media/hakarlar/7.jpg", "media/hakarlar/8.jpg", "media/hakarlar/12.jpg", "media/hakarlar/4.jpg", "media/hakarlar/5.jpg", "media/hakarlar/1.jpg", "media/hakarlar/3.mp4", "media/hakarlar/10.mp4", "media/hakarlar/9.mp4", "media/hakarlar/11.mp4"],
+    myndir: ["media/hakarlar/2.jpg", "media/hakarlar/6.jpg", "media/hakarlar/7.jpg", "media/hakarlar/4.jpg", "media/hakarlar/1.jpg"],
     titill: "Synda með hákörlum",
     flokkur: "Ævintýri",
     stada: "lokid",
@@ -59,8 +57,7 @@ window.BUCKET = [
   {
     id: "pig-beach",
     mynd: "media/pig-beach/cover.jpg",
-    myndband: "media/pig-beach/reel.mp4",
-    myndir: ["media/pig-beach/6.jpg", "media/pig-beach/1.jpg", "media/pig-beach/3.jpg", "media/pig-beach/5.jpg", "media/pig-beach/4.jpg", "media/pig-beach/2.mp4"],
+    myndir: ["media/pig-beach/6.jpg", "media/pig-beach/1.jpg", "media/pig-beach/3.jpg", "media/pig-beach/5.jpg", "media/pig-beach/4.jpg"],
     titill: "Pig Beach",
     flokkur: "Upplifun",
     stada: "lokid",
@@ -71,7 +68,7 @@ window.BUCKET = [
   },
   {
     id: "fallhlifarstokk",
-    mynd: "media/fallhlifarstokk/cover.jpg", myndband: "media/fallhlifarstokk/reel.mp4", myndir: ["media/fallhlifarstokk/1.jpg", "media/fallhlifarstokk/2.jpg"],
+    mynd: "media/fallhlifarstokk/cover.jpg", myndir: ["media/fallhlifarstokk/1.jpg", "media/fallhlifarstokk/2.jpg"],
     titill: "Fallhlífarstökk",
     flokkur: "Ævintýri",
     stada: "lokid",
@@ -83,8 +80,7 @@ window.BUCKET = [
   {
     id: "laugavegshlaupid",
     mynd: "media/laugavegshlaupid/cover.jpg",
-    myndband: "media/laugavegshlaupid/reel.mp4",
-    myndir: ["media/laugavegshlaupid/4.jpg", "media/laugavegshlaupid/5.jpg", "media/laugavegshlaupid/6.jpg", "media/laugavegshlaupid/7.mp4", "media/laugavegshlaupid/8.jpg", "media/laugavegshlaupid/9.jpg", "media/laugavegshlaupid/10.mp4", "media/laugavegshlaupid/11.mp4", "media/laugavegshlaupid/12.mp4", "media/laugavegshlaupid/13.jpg", "media/laugavegshlaupid/14.mp4", "media/laugavegshlaupid/15.mp4", "media/laugavegshlaupid/16.mp4", "media/laugavegshlaupid/17.jpg", "media/laugavegshlaupid/18.mp4", "media/laugavegshlaupid/19.mp4", "media/laugavegshlaupid/20.jpg", "media/laugavegshlaupid/21.jpg", "media/laugavegshlaupid/22.mp4", "media/laugavegshlaupid/23.mp4", "media/laugavegshlaupid/24.mp4", "media/laugavegshlaupid/25.mp4", "media/laugavegshlaupid/26.mp4", "media/laugavegshlaupid/27.mp4", "media/laugavegshlaupid/28.mp4", "media/laugavegshlaupid/29.mp4", "media/laugavegshlaupid/30.jpg", "media/laugavegshlaupid/31.jpg", "media/laugavegshlaupid/32.jpg", "media/laugavegshlaupid/33.mp4", "media/laugavegshlaupid/1.jpg", "media/laugavegshlaupid/2.jpg", "media/laugavegshlaupid/3.jpg"],
+    myndir: ["media/laugavegshlaupid/4.jpg", "media/laugavegshlaupid/9.jpg", "media/laugavegshlaupid/13.jpg", "media/laugavegshlaupid/17.jpg", "media/laugavegshlaupid/20.jpg", "media/laugavegshlaupid/30.jpg", "media/laugavegshlaupid/31.jpg", "media/laugavegshlaupid/1.jpg", "media/laugavegshlaupid/2.jpg", "media/laugavegshlaupid/3.jpg"],
     titill: "Laugavegshlaupið",
     flokkur: "Áskorun",
     stada: "lokid",
@@ -96,7 +92,7 @@ window.BUCKET = [
   },
   {
     id: "puffin-run",
-    mynd: "media/puffin-run/cover.jpg", myndband: "media/puffin-run/reel.mp4", myndir: ["media/puffin-run/1.jpg", "media/puffin-run/2.jpg", "media/puffin-run/3.mp4"],
+    mynd: "media/puffin-run/cover.jpg", myndir: ["media/puffin-run/1.jpg", "media/puffin-run/2.jpg"],
     titill: "Puffin Run",
     flokkur: "Áskorun",
     stada: "lokid",
@@ -107,7 +103,7 @@ window.BUCKET = [
   },
   {
     id: "skotvopnaleyfi",
-    mynd: "media/skotvopnaleyfi/cover.jpg", myndband: "media/skotvopnaleyfi/reel.mp4", myndir: ["media/skotvopnaleyfi/1.jpg", "media/skotvopnaleyfi/2.jpg", "media/skotvopnaleyfi/3.jpg"],
+    mynd: "media/skotvopnaleyfi/cover.jpg", myndir: ["media/skotvopnaleyfi/1.jpg", "media/skotvopnaleyfi/2.jpg", "media/skotvopnaleyfi/3.jpg"],
     titill: "Skotvopnaleyfi",
     flokkur: "Lærdómur",
     stada: "lokid",
@@ -118,7 +114,6 @@ window.BUCKET = [
   {
     id: "kofunarrettindi",
     mynd: "media/kofunarrettindi/cover.jpg",
-    myndband: "media/kofunarrettindi/reel.mp4",
     myndir: ["media/kofunarrettindi/1.jpg"],
     titill: "Köfunarréttindi (PADI Open Water)",
     flokkur: "Lærdómur",
@@ -131,7 +126,7 @@ window.BUCKET = [
   },
   {
     id: "ganga-thorsmork",
-    mynd: "media/ganga-thorsmork/cover.jpg", myndband: "media/ganga-thorsmork/reel.mp4", myndir: ["media/ganga-thorsmork/4.jpg", "media/ganga-thorsmork/5.jpg", "media/ganga-thorsmork/6.jpg", "media/ganga-thorsmork/7.jpg", "media/ganga-thorsmork/8.jpg", "media/ganga-thorsmork/9.jpg", "media/ganga-thorsmork/10.jpg", "media/ganga-thorsmork/1.jpg", "media/ganga-thorsmork/11.jpg", "media/ganga-thorsmork/12.jpg", "media/ganga-thorsmork/13.jpg", "media/ganga-thorsmork/14.jpg", "media/ganga-thorsmork/15.jpg", "media/ganga-thorsmork/16.jpg", "media/ganga-thorsmork/17.jpg", "media/ganga-thorsmork/18.jpg", "media/ganga-thorsmork/19.jpg", "media/ganga-thorsmork/20.jpg", "media/ganga-thorsmork/21.mp4", "media/ganga-thorsmork/22.mp4", "media/ganga-thorsmork/23.mp4", "media/ganga-thorsmork/3.mp4"],
+    mynd: "media/ganga-thorsmork/cover.jpg", myndir: ["media/ganga-thorsmork/6.jpg", "media/ganga-thorsmork/8.jpg", "media/ganga-thorsmork/11.jpg", "media/ganga-thorsmork/13.jpg", "media/ganga-thorsmork/14.jpg", "media/ganga-thorsmork/16.jpg", "media/ganga-thorsmork/19.jpg"],
     titill: "Fimmvörðuháls",
     flokkur: "Áskorun",
     stada: "lokid",
@@ -166,7 +161,7 @@ window.BUCKET = [
   },
 
   // ───────── Á eftir ─────────
-  { id: "snorkl-hahyrningar", mynd: "media/snorkl-hahyrningar/cover.jpg", myndband: "media/snorkl-hahyrningar/reel-full.mp4", myndir: ["media/snorkl-hahyrningar/1.jpg", "media/snorkl-hahyrningar/2.jpg", "media/snorkl-hahyrningar/3.jpg", "media/snorkl-hahyrningar/4.mp4"], titill: "Snorkla með háhyrningum", flokkur: "Ævintýri", stada: "draumur",
+  { id: "snorkl-hahyrningar", mynd: "media/snorkl-hahyrningar/cover.jpg", myndband: "media/snorkl-hahyrningar/reel-full.mp4", myndir: ["media/snorkl-hahyrningar/1.jpg", "media/snorkl-hahyrningar/2.jpg", "media/snorkl-hahyrningar/3.jpg"], titill: "Snorkla með háhyrningum", flokkur: "Ævintýri", stada: "draumur",
     stadur: { nafn: "Skjervøy, Noregi", lat: 70.028, lng: 20.966 }, video: "birt",
     glosur: "1. tilraun 6.–9. nóv 2026 ❌: skítaveður og engir háhyrningar. Reel „Synda með Killer Whales❌“ birt 18. nóv. Tímabilið er nóv–jan. Reyni aftur síðar." },
   { id: "hvitahakarl", titill: "Cage dive með hvítháfi", flokkur: "Ævintýri", stada: "draumur",
