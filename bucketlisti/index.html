@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="is">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BucketLexinn – bucket listinn</title>
+<meta name="claude:search" content="Bucket list site shown as a wall of colourful tiles, each with a passport-style stamp in its category colour; finished items are inked in, dreams are dashed outlines. Switch to a flat world map with pins, filter by status and category, search, draw a random dream, and open any item for notes, video status and a locator map. Light, colourful; text in Icelandic.">
+<meta name="description" content="Bucket listinn hans Lexa: það sem er búið og það sem er eftir.">
+<meta name="theme-color" content="#ffffff">
+<link rel="preload" href="fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  @font-face{font-family:"Schibsted Grotesk";src:url("fonts/schibsted-grotesk-latin-wght-normal.woff2") format("woff2");font-weight:400 900;font-display:swap}
+  :root{
+    --ink:#14213d; --mut:#5d6b82; --line:#e2e7ee; --soft:#f4f7fa; --paper:#fff; --sea:#e8f0f7;
+    --ff:"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+    --ease:cubic-bezier(.2,.7,.2,1);
+    --pad:clamp(18px,3.4vw,48px);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.5 var(--ff);-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  button{font:inherit;color:inherit}
+  :focus-visible{outline:2.5px solid var(--ink);outline-offset:2px;border-radius:6px}
+  .wrap{max-width:1400px;margin:0 auto;padding:0 var(--pad)}
+
+  .top{border-bottom:1px solid var(--line)}
+  .top .wrap{height:60px;display:flex;align-items:center;gap:28px}
+  .brand{font-weight:700;font-size:18px;letter-spacing:-.02em;text-decoration:none}
+  .nav{margin-left:auto;display:flex;align-items:center;gap:26px;font-size:15px;font-weight:500}
+  .nav a{text-decoration:none;color:var(--mut)} .nav a:hover{color:var(--ink)}
+
+  .hero{padding:clamp(36px,5vw,68px) 0 30px;display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,420px);gap:28px 56px;align-items:end}
+  h1{margin:0;font-weight:650;font-size:clamp(40px,5.4vw,76px);line-height:1;letter-spacing:-.04em;text-wrap:balance}
+  .lead{margin:16px 0 0;max-width:46ch;font-size:18px;color:var(--mut)}
+  .lead a{color:var(--ink);font-weight:500;text-underline-offset:3px}
+  .prog p{margin:0 0 10px;font-size:17px;font-weight:600}
+  .prog p span{color:var(--mut);font-weight:400}
+  .bar{display:flex;gap:3px}
+  .seg{flex:1 1 0;height:30px;padding:0;border:0;border-radius:4px;background:var(--c);cursor:pointer;transition:transform .2s var(--ease)}
+  .seg.todo{background:color-mix(in srgb,var(--c) 16%,#fff)}
+  .seg:hover{transform:translateY(-4px)}
+
+  .tools{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line)}
+  .tools .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding-top:12px;padding-bottom:12px}
+  .sw{display:inline-flex;background:var(--soft);border-radius:10px;padding:3px}
+  .sw button{border:0;background:none;border-radius:8px;height:36px;padding:0 14px;font-size:14.5px;font-weight:500;color:var(--mut);cursor:pointer;white-space:nowrap}
+  .sw button.on{background:var(--ink);color:#fff}
+  .sw button .n{margin-left:6px;opacity:.65;font-variant-numeric:tabular-nums}
+  .cats{display:flex;flex-wrap:wrap;gap:6px}
+  .cats button{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:14.5px;cursor:pointer}
+  .cats button::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--c)}
+  .cats button.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 12%,#fff);font-weight:600}
+  .q{flex:1 1 140px;min-width:120px;max-width:240px;height:38px;border:1px solid var(--line);border-radius:10px;padding:0 12px;font:inherit;font-size:14.5px;color:var(--ink);background:#fff}
+  .right{margin-left:auto;display:flex;gap:10px;align-items:center}
+  .go{height:38px;border:0;border-radius:10px;background:var(--ink);color:#fff;padding:0 16px;font-size:14.5px;font-weight:600;cursor:pointer;white-space:nowrap}
+  .go:hover{background:#243657}
+
+  main.wrap{padding-top:8px;padding-bottom:80px}
+  .gh{margin:34px 0 14px;display:flex;align-items:baseline;gap:10px;font-size:22px;font-weight:650;letter-spacing:-.02em}
+  .gh b{font-size:15px;font-weight:500;color:var(--mut)}
+  .grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+  .tile{width:100%;height:100%;display:flex;flex-direction:column;text-align:left;border:1px solid transparent;border-radius:16px;padding:0;overflow:hidden;cursor:pointer;background:color-mix(in srgb,var(--c) 11%,#fff);transition:transform .25s var(--ease),box-shadow .25s}
+  .tile.todo{background:#fff;border-color:var(--line)}
+  .tile.todo:hover .art svg{opacity:1}
+  .art svg{transition:transform .35s var(--ease),opacity .25s}
+  .tile:hover{transform:translateY(-4px);box-shadow:0 14px 28px -18px color-mix(in srgb,var(--c) 70%,#000)}
+  .art{position:relative;display:grid;place-items:center;aspect-ratio:1/1;padding:9%}
+  .art svg{width:100%;height:100%;display:block;transform:rotate(var(--rot,0deg));transition:transform .35s var(--ease)}
+  .tile:hover .art svg{transform:rotate(0deg) scale(1.04)}
+  .tile.hit .art svg{animation:thud .55s var(--ease) both;animation-delay:calc(var(--i)*70ms + 150ms)}
+  @keyframes thud{0%{opacity:0;transform:rotate(calc(var(--rot,0deg) + 14deg)) scale(1.7)}60%{opacity:1;transform:rotate(var(--rot,0deg)) scale(.94)}100%{transform:rotate(var(--rot,0deg)) scale(1)}}
+  .art.pic{padding:0}
+  .art.pic img,.art.pic video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .art.pic svg{position:absolute;right:8px;bottom:8px;width:34%;height:auto;background:#fff;border-radius:50%;padding:3px}
+  .cap{padding:0 16px 16px;display:flex;flex-direction:column;gap:3px}
+  .tile.haspic .cap{padding-top:14px}
+  .tt{font-weight:600;font-size:17.5px;line-height:1.2;letter-spacing:-.015em}
+  .tm{font-size:14px;color:var(--mut)}
+  .empty{padding:48px 0;color:var(--mut)}
+  .empty button{display:block;margin-top:12px;height:38px;padding:0 16px;border:1px solid var(--ink);border-radius:10px;background:none;cursor:pointer}
+
+  .mapwrap{margin-top:26px;overflow-x:auto;border-radius:16px}
+  .map{position:relative;min-width:760px;background:var(--sea);border-radius:16px;overflow:hidden}
+  .map canvas{display:block;width:100%;height:auto}
+  .inset{position:absolute;left:1.4%;bottom:3.5%;width:19%;background:var(--sea);border:2px solid #fff;border-radius:12px;overflow:hidden;box-shadow:0 6px 20px -10px rgba(20,33,61,.5)}
+  .inset span{position:absolute;left:10px;top:7px;font-size:13px;font-weight:600;color:var(--mut)}
+  .pin{position:absolute;width:18px;height:18px;margin:-9px 0 0 -9px;padding:0;border-radius:50%;border:2.5px solid #fff;background:var(--c);cursor:pointer;box-shadow:0 1px 4px rgba(20,33,61,.35);transition:transform .15s}
+  .pin.todo{background:#fff;border-color:var(--c)}
+  .pin:hover,.pin:focus-visible{transform:scale(1.45);z-index:3}
+  .tip{position:absolute;z-index:5;transform:translate(-50%,-100%);margin-top:-16px;background:var(--ink);color:#fff;font-size:13.5px;font-weight:500;padding:6px 10px;border-radius:8px;white-space:nowrap;pointer-events:none}
+  .legend{margin:14px 0 0;display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14px;color:var(--mut)}
+  .legend span{display:inline-flex;align-items:center;gap:8px}
+  .legend i{width:14px;height:14px;border-radius:50%;background:var(--ink);border:2.5px solid var(--ink)}
+  .legend i.o{background:#fff}
+  .nopl{margin:26px 0 0}
+  .nopl h3{margin:0 0 10px;font-size:16px;font-weight:600}
+  .nopl ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+  .nopl button{height:36px;padding:0 13px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:14.5px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+  .nopl button::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--c)}
+  .nopl button.todo::before{background:#fff;box-shadow:inset 0 0 0 2px var(--c)}
+
+  .wide{border-top:1px solid var(--line);padding:clamp(48px,6vw,84px) 0}
+  h2{margin:0;font-weight:650;font-size:clamp(26px,2.6vw,36px);letter-spacing:-.03em}
+  .sub{margin:8px 0 0;color:var(--mut)}
+  .pipe{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:28px}
+  .stg{background:var(--soft);border-radius:16px;padding:18px}
+  .stg h3{margin:0;display:flex;justify-content:space-between;align-items:baseline;font-size:15.5px;font-weight:500;color:var(--mut)}
+  .stg h3 b{font-size:30px;font-weight:650;color:var(--ink);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+  .stg ul{list-style:none;margin:12px 0 0;padding:0}
+  .stg li{padding:8px 0;border-top:1px solid var(--line);font-size:15px}
+  .stg li em{font-style:normal;color:var(--mut);font-size:13px;margin-left:8px}
+  .stg .none{margin:12px 0 0;color:var(--mut);font-size:14.5px}
+  footer{background:var(--ink);color:#aeb9cc;padding:40px 0}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:14px 32px;justify-content:space-between;align-items:center}
+  footer b{color:#fff;font-size:20px;letter-spacing:-.02em}
+  footer a{color:#fff;font-weight:500;text-underline-offset:4px;margin-left:22px}
+
+  dialog{border:0;padding:0;border-radius:20px;width:min(920px,calc(100vw - 28px));max-height:calc(100dvh - 28px);color:var(--ink);box-shadow:0 30px 80px -20px rgba(20,33,61,.55);overflow:auto}
+  dialog::backdrop{background:rgba(20,33,61,.5)}
+  dialog[open]{animation:pop .3s var(--ease)}
+  @keyframes pop{from{opacity:0;transform:translateY(14px) scale(.98)}}
+  .d{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+  .dm{position:relative;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 12%,#fff);min-height:340px;padding:38px}
+  .dm.todo{background:var(--soft)}
+  .dm svg{width:min(100%,290px);height:auto;transform:rotate(var(--rot,0deg))}
+  .dm.pic{padding:0;background:var(--ink)}
+  .dm.pic img,.dm.pic video{width:100%;height:100%;max-height:calc(100dvh - 28px);object-fit:cover;display:block}
+  .dm.pic{min-height:420px}
+  .dm.pic .big{position:absolute;inset:0;object-fit:contain}
+  .dt{padding:30px 30px 28px;display:flex;flex-direction:column;gap:14px;min-width:0}
+  .x{position:absolute;right:12px;top:12px;z-index:2;width:38px;height:38px;border:0;border-radius:50%;background:#fff;cursor:pointer;font-size:22px;line-height:1;box-shadow:0 2px 10px rgba(20,33,61,.25)}
+  .badge{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:color-mix(in srgb,var(--c) 78%,#000)}
+  .badge::before{content:"";width:11px;height:11px;border-radius:50%;background:var(--c)}
+  .badge.todo::before{background:#fff;box-shadow:inset 0 0 0 2.5px var(--c)}
+  .dt h2{font-size:clamp(26px,3vw,38px);line-height:1.05;padding-right:34px}
+  .facts{display:flex;flex-wrap:wrap;gap:2px 18px;color:var(--mut);font-size:15px}
+  .say{margin:0;font-size:18px;line-height:1.45}
+  .saga p{margin:0 0 10px;color:#33415c} .saga p:last-child{margin:0}
+  .capt{margin:-4px 0 0;font-size:15px;color:var(--mut)}
+  .loc{border-radius:12px;overflow:hidden;background:var(--sea);position:relative}
+  .loc canvas{display:block;width:100%;height:auto}
+  .loc i{position:absolute;left:50%;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:var(--c);border:2.5px solid #fff;box-shadow:0 1px 4px rgba(20,33,61,.4)}
+  .vs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+  .vs li{border-top:5px solid var(--line);padding-top:6px;font-size:13.5px;color:var(--mut)}
+  .vs li.on{border-color:var(--c);color:var(--ink);font-weight:600}
+  .shots{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory}
+  .shots button{position:relative;flex:none;width:84px;height:84px;padding:0;border:2.5px solid transparent;border-radius:12px;overflow:hidden;background:var(--ink);cursor:pointer;scroll-snap-align:start}
+  .shots button.on{border-color:var(--c)}
+  .shots img,.shots video{width:100%;height:100%;object-fit:cover;display:block}
+  .play{position:absolute;inset:0;display:grid;place-items:center;background:rgba(20,33,61,.3)}
+  .play::after{content:"";border-left:16px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:4px}
+  .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:6px}
+  .acts:empty{display:none}
+  .acts a,.acts button{height:40px;display:inline-flex;align-items:center;padding:0 16px;border-radius:10px;font-size:15px;font-weight:600;text-decoration:none;cursor:pointer}
+  .acts a{background:var(--ink);color:#fff}
+  .acts button{border:1px solid var(--ink);background:#fff}
+
+  [hidden]{display:none!important}
+  @media (max-width:820px){
+    .nav a:not(.keep){display:none}
+    .hero{grid-template-columns:1fr;align-items:start}
+    .tools{position:static}
+    .right{margin-left:0;width:100%}
+    .right .q{max-width:none}
+    .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .tt{font-size:15.5px} .cap{padding:0 12px 13px}
+    .pipe{grid-template-columns:1fr 1fr}
+    .d{grid-template-columns:1fr}
+    .dm{min-height:0;padding:24px} .dm svg{width:170px}
+    .dm.pic{min-height:0}
+    .dm.pic img,.dm.pic video{max-height:46dvh}
+    .dm.pic .big{position:static}
+    .dt{padding:22px 20px 22px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation:none!important;transition:none!important}
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#" aria-label="BucketLexinn, efst á síðu">BucketLexinn</a>
+    <nav class="nav" aria-label="Aðalvalmynd">
+      <a href="#safn">Listinn</a>
+      <a href="#video">Video</a>
+      <a class="keep" href="ar.html">Ár í hnotskurn</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <section class="hero">
+    <div>
+      <h1>Bucket listinn hans Lexa</h1>
+      <p class="lead">Stimpill fyrir hvert atriði. Þau sem eru búin eru í lit, hin bíða. Allt er tekið upp og birt á <a href="https://www.instagram.com/bucketlexinn/" target="_blank" rel="noopener">@bucketlexinn</a>.</p>
+    </div>
+    <div class="prog">
+      <p id="sum"></p>
+      <div class="bar" id="bar" role="list" aria-label="Öll atriðin, einn reitur fyrir hvert"></div>
+    </div>
+  </section>
+</div>
+
+<div class="tools" id="safn">
+  <div class="wrap">
+    <div class="sw" id="view" role="group" aria-label="Sýn">
+      <button type="button" data-v="flisar" class="on" aria-pressed="true">Stimplar</button>
+      <button type="button" data-v="kort" aria-pressed="false">Kort</button>
+    </div>
+    <div class="sw" id="stada" role="group" aria-label="Staða"></div>
+    <div class="cats" id="cats" role="group" aria-label="Flokkur"></div>
+    <div class="right">
+      <input class="q" id="q" type="search" placeholder="Leita" aria-label="Leita á listanum">
+      <button class="go" id="draw" type="button">Draga draum</button>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+  <div id="tiles"></div>
+  <div id="kort" hidden>
+    <div class="mapwrap"><div class="map" id="map">
+      <canvas id="mc" role="img" aria-label="Heimskort með stöðunum á listanum"></canvas>
+      <div class="inset" id="inset"><canvas id="ic" aria-hidden="true"></canvas><span>Ísland</span></div>
+    </div></div>
+    <p class="legend"><span><i></i>Búið</span><span><i class="o"></i>Eftir</span><span>Liturinn sýnir flokkinn. Smelltu á punkt til að opna atriðið.</span></p>
+    <div class="nopl" id="nopl"></div>
+  </div>
+</main>
+
+<section class="wide" id="video">
+  <div class="wrap">
+    <h2>Video</h2>
+    <p class="sub">Hvar hvert video stendur, frá upptöku til birtingar.</p>
+    <div class="pipe" id="pipe"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span><b>BucketLexinn</b> &nbsp; Síðast klárað <span id="updated"></span></span>
+    <span><a href="https://www.instagram.com/bucketlexinn/" target="_blank" rel="noopener">Instagram</a><a href="ar.html">Ár í hnotskurn</a><a href="../">Alexander Fannberg</a></span>
+  </div>
+</footer>
+
+<dialog id="dlg" aria-labelledby="dlg-h"></dialog>
+
+<script src="data/bucketlist.js"></script>
+<script>
+(() => {
+"use strict";
+const ALL = window.BUCKET || [];
+const D = ALL.filter(d => d.tegund !== "stemning");
+const VID = ["ekkert","tekid","klippt","birt"];
+const VIDLBL = {ekkert:"Ekki tekið upp", tekid:"Tekið upp", klippt:"Klippt", birt:"Birt"};
+const MAN = ["janúar","febrúar","mars","apríl","maí","júní","júlí","ágúst","september","október","nóvember","desember"];
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fdate = s => { if(!s) return ""; const [y,m,d] = s.split("-").map(Number); return d ? `${d}. ${MAN[m-1]} ${y}` : `${MAN[m-1]} ${y}`; };
+const fmini = s => { if(!s) return ""; const [y,m] = s.split("-").map(Number); return `${MAN[m-1].slice(0,3)} ${y}`; };
+const clamp = (v,a,b) => Math.min(b, Math.max(a, v));
+const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const $ = id => document.getElementById(id);
+const byId = Object.fromEntries(ALL.map(d => [d.id, d]));
+const isDone = d => d.stada === "lokid";
+const hasLoc = d => d.stadur && d.stadur.lat != null;
+const LON = d => d.stadur.lon ?? d.stadur.lng;
+
+/* ── Flokkar: litur, lögun stimpils og tákn ── */
+const CAT = {
+  "Ævintýri": {c:"#1769e0", shape:"circle",  icon:"M2.5 19l6.5-11 4 6.5 2.2-3.2L21.5 19z"},
+  "Áskorun":  {c:"#e8452c", shape:"hex",     icon:"M6 21.5V3.5M6 4.5h12l-2.8 4 2.8 4H6"},
+  "Ferðalög": {c:"#0f9a6c", shape:"square",  icon:"M2.5 11.5l19-8.5-7.5 18.5-3.2-7.3z"},
+  "Upplifun": {c:"#c2389f", shape:"burst",   icon:"M12 2.5l2.7 5.9 6.3.8-4.6 4.4 1.2 6.4L12 16.9 6.4 20l1.2-6.4L3 9.2l6.3-.8z"},
+  "Lærdómur": {c:"#d98a00", shape:"octagon", icon:"M2.5 6c3.2-1.1 6.3-1 9.5 1 3.2-2 6.3-2.1 9.5-1v12.5c-3.2-1.1-6.3-1-9.5 1-3.2-2-6.3-2.1-9.5-1zM12 7v12.5"}
+};
+const FALLBACK = {c:"#44546f", shape:"circle", icon:"M12 4v16M4 12h16"};
+const cat = d => CAT[d.flokkur] || FALLBACK;
+const hash = s => { let h = 0; for (const ch of s) h = (h*31 + ch.charCodeAt(0)) | 0; return Math.abs(h); };
+const rot = d => isDone(d) ? ((hash(d.id) % 15) - 7) : 0;
+const poly = (n, r, off=0) => Array.from({length:n}, (_,i) => { const a = off + i*2*Math.PI/n; return `${(100+r*Math.sin(a)).toFixed(1)},${(100-r*Math.cos(a)).toFixed(1)}`; }).join(" ");
+const burst = (n, r1, r2) => Array.from({length:n*2}, (_,i) => { const a = i*Math.PI/n, r = i%2 ? r2 : r1; return `${(100+r*Math.sin(a)).toFixed(1)},${(100-r*Math.cos(a)).toFixed(1)}`; }).join(" ");
+let uid = 0;
+function stamp(d){
+  const k = cat(d), done = isDone(d), col = k.c, dash = done ? "" : ` stroke-dasharray="7 6"`, id = "s" + (++uid);
+  const outer = { circle:`<circle cx="100" cy="100" r="93"/><circle cx="100" cy="100" r="85" stroke-width="1.5"/>`,
+    hex:`<polygon points="${poly(6,95)}"/><polygon points="${poly(6,85)}" stroke-width="1.5"/>`,
+    square:`<rect x="9" y="9" width="182" height="182" rx="28"/><rect x="17" y="17" width="166" height="166" rx="21" stroke-width="1.5"/>`,
+    burst:`<polygon points="${burst(18,95,87)}"/><circle cx="100" cy="100" r="80" stroke-width="1.5"/>`,
+    octagon:`<polygon points="${poly(8,96,Math.PI/8)}"/><polygon points="${poly(8,86,Math.PI/8)}" stroke-width="1.5"/>` }[k.shape];
+  const R = k.shape === "hex" ? 58 : k.shape === "burst" ? 60 : 64;
+  const short = d.titill.length <= 24 ? d.titill : (d.flokkur || ""), top = (d.stadur?.nafn || short).toUpperCase(), bot = (d.stadur?.nafn || short === d.titill ? (d.flokkur||"") : "BucketLexinn").toUpperCase();
+  const fs = t => Math.max(8, Math.min(13, R*2.9/Math.max(1,t.length))).toFixed(1);
+  const dated = done && d.dags;
+  return `<svg viewBox="0 0 200 200" fill="none" opacity="${done ? 1 : .5}" stroke="${col}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" focusable="false">
+    <g${dash}>${outer}</g>
+    <defs><path id="${id}a" d="M${100-R} 100a${R} ${R} 0 0 1 ${R*2} 0"/><path id="${id}b" d="M${100-R-11} 100a${R+11} ${R+11} 0 0 0 ${R*2+22} 0"/></defs>
+    <g fill="${col}" stroke="none" font-family="Schibsted Grotesk,system-ui,sans-serif" font-weight="700" text-anchor="middle">
+      <text font-size="${fs(top)}" letter-spacing="1.4"><textPath href="#${id}a" startOffset="50%">${esc(top)}</textPath></text>
+      <text font-size="${fs(bot)}" letter-spacing="1.4"><textPath href="#${id}b" startOffset="50%">${esc(bot)}</textPath></text>
+      ${dated ? `<text x="100" y="138" font-size="14.5" letter-spacing="1">${esc(fmini(d.dags).toUpperCase())}</text>` : ""}
+    </g>
+    <path d="${k.icon}" transform="translate(${dated ? "71 58" : "66 64"}) scale(${dated ? 2.4 : 2.85})" stroke-width="${dated ? 1.55 : 1.35}"/>
+  </svg>`;
+}
+
+/* ── Röðun og síur ── */
+const done = D.filter(isDone).sort((a,b) => (b.dags||"").localeCompare(a.dags||""));
+const rest = D.filter(d => !isDone(d)).sort((a,b) => (a.stada==="planad"?0:1)-(b.stada==="planad"?0:1) || a.titill.localeCompare(b.titill,"is"));
+const S = {view:"flisar", stada:"allt", cat:"allt", q:""};
+const matches = d => (S.stada==="allt" || (S.stada==="buid") === isDone(d)) && (S.cat==="allt" || d.flokkur===S.cat) &&
+  (!S.q || [d.titill, d.glosur, d.stadur?.nafn, d.flokkur].join(" ").toLowerCase().includes(S.q));
+const cats = [...new Set(D.map(d => d.flokkur).filter(Boolean))].sort((a,b) => a.localeCompare(b,"is"));
+
+$("sum").innerHTML = `${done.length} af ${D.length} búin <span>og ${rest.length} eftir</span>`;
+$("bar").innerHTML = [...done].reverse().concat(rest).map(d => `<button type="button" role="listitem" class="seg${isDone(d)?"":" todo"}" style="--c:${cat(d).c}" data-id="${esc(d.id)}" title="${esc(d.titill)}" aria-label="${esc(d.titill)}, ${isDone(d)?"búið":"eftir"}"></button>`).join("");
+const lastDone = done.map(d => d.dags||"").filter(Boolean).sort().pop();
+$("updated").textContent = lastDone ? fdate(lastDone) : "";
+
+function drawTools(){
+  $("stada").innerHTML = [["allt","Allt",D.length],["buid","Búið",done.length],["eftir","Eftir",rest.length]].map(([v,l,n]) => `<button type="button" data-v="${v}" class="${S.stada===v?"on":""}" aria-pressed="${S.stada===v}">${l}<span class="n">${n}</span></button>`).join("");
+  $("cats").innerHTML = cats.map(c => `<button type="button" data-v="${esc(c)}" style="--c:${(CAT[c]||FALLBACK).c}" class="${S.cat===c?"on":""}" aria-pressed="${S.cat===c}">${esc(c)}</button>`).join("");
+  [...$("view").children].forEach(b => { const on = b.dataset.v===S.view; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
+}
+
+/* ── Stimplaveggurinn ── */
+let first = !REDUCED;
+function tile(d, i){
+  const k = cat(d), pic = d.mynd || d.myndband;
+  const art = pic ? `<span class="art pic">${d.mynd ? `<img src="${esc(d.mynd)}" alt="" loading="lazy">` : `<video src="${esc(d.myndband)}" muted playsinline preload="metadata"></video>`}${stamp(d)}</span>` : `<span class="art">${stamp(d)}</span>`;
+  const meta = [d.stadur?.nafn, isDone(d) ? fdate(d.dags) : d.stada==="planad" ? "Planað" : ""].filter(Boolean).join(", ") || d.flokkur || "";
+  return `<li><button type="button" class="tile${isDone(d)?"":" todo"}${pic?" haspic":""}${first && isDone(d)?" hit":""}" style="--c:${k.c};--rot:${rot(d)}deg;--i:${i}" data-id="${esc(d.id)}">${art}<span class="cap"><span class="tt">${esc(d.titill)}</span><span class="tm">${esc(meta)}</span></span></button></li>`;
+}
+function drawTiles(){
+  const a = done.filter(matches), b = rest.filter(matches);
+  $("tiles").innerHTML = (a.length || b.length)
+    ? (a.length ? `<h2 class="gh">Búið<b>${a.length}</b></h2><ul class="grid">${a.map(tile).join("")}</ul>` : "") + (b.length ? `<h2 class="gh">Eftir<b>${b.length}</b></h2><ul class="grid">${b.map(tile).join("")}</ul>` : "")
+    : `<div class="empty">Ekkert passar við leitina. Prófaðu annað orð eða hreinsaðu síuna.<button type="button" class="clr">Hreinsa síu</button></div>`;
+  first = false;
+}
+$("tiles").addEventListener("pointerover", e => { const v = e.target.closest(".tile")?.querySelector("video"); if (v && !REDUCED) v.play().catch(()=>{}); });
+$("tiles").addEventListener("pointerout", e => { const v = e.target.closest(".tile")?.querySelector("video"); if (v){ v.pause(); v.currentTime = 0; } });
+
+/* ── Kortið ── */
+let rings = null; const mapQ = [];
+fetch("data/land.json").then(r => r.json()).then(g => { const geom = g.type==="Feature" ? g.geometry : g; rings = (geom.type==="MultiPolygon" ? geom.coordinates : [geom.coordinates]).flat(); mapQ.splice(0).forEach(f => f()); }).catch(() => {});
+const mkbox = (x0,x1,y0,y1,k=1) => Object.assign([x0,x1,y0,y1], {k});
+function paint(cv, box, w){
+  const [x0,x1,y0,y1] = box, h = w*(y1-y0)/((x1-x0)*box.k), dpr = Math.min(2, devicePixelRatio||1);
+  cv.width = Math.round(w*dpr); cv.height = Math.round(h*dpr); cv.style.aspectRatio = `${w}/${h}`;
+  const run = () => { const c = cv.getContext("2d"); c.setTransform(dpr,0,0,dpr,0,0); c.clearRect(0,0,w,h); c.beginPath();
+    const step = (x1-x0) > 120 ? 2 : 1;
+    for (const shift of (x1 > 180 ? [0, 360] : x0 < -180 ? [0, -360] : [0])) for (const r of rings){
+      for (let i=0;i<r.length;i+=step){ const p = r[i], X = (p[0]+shift-x0)/(x1-x0)*w, Y = (y1-p[1])/(y1-y0)*h; i ? c.lineTo(X,Y) : c.moveTo(X,Y); }
+      c.closePath(); }
+    c.fillStyle = "#fff"; c.fill("evenodd"); c.strokeStyle = "#c3cfdb"; c.lineWidth = 1; c.stroke(); };
+  rings ? run() : mapQ.push(run);
+}
+const WORLD = mkbox(-169, 191, -56, 80), ICE = mkbox(-25.2, -12.8, 62.9, 66.9, Math.cos(65*Math.PI/180));
+const inIce = d => d.stadur.lat > ICE[2] && d.stadur.lat < ICE[3] && LON(d) > ICE[0] && LON(d) < ICE[1];
+const pos = (d, b) => { let lo = LON(d); if (lo < b[0]) lo += 360; return [(lo-b[0])/(b[1]-b[0])*100, (b[3]-d.stadur.lat)/(b[3]-b[2])*100]; };
+function spread(list, wpx, hpx){
+  const P = list.map(o => ({o, x:o.p[0]/100*wpx, y:o.p[1]/100*hpx}));
+  for (let n=0;n<40;n++) for (let i=0;i<P.length;i++) for (let j=i+1;j<P.length;j++){
+    let dx = P[j].x-P[i].x, dy = P[j].y-P[i].y, d = Math.hypot(dx,dy); if (d >= 20) continue;
+    if (d < .01){ dx = Math.cos(i*2.4); dy = Math.sin(i*2.4); d = 1; } const m = (20-d)/2/d; P[i].x -= dx*m; P[i].y -= dy*m; P[j].x += dx*m; P[j].y += dy*m; }
+  P.forEach(q => { q.o.p = [clamp(q.x/wpx*100, 2, 98), clamp(q.y/hpx*100, 4, 96)]; });
+}
+const mapEl = $("map"); let tip = null, mapW = 0;
+function drawMap(){
+  const w = mapEl.clientWidth; if (!w) return; mapW = w;
+  paint($("mc"), WORLD, w); const iw = $("inset").clientWidth; paint($("ic"), ICE, iw);
+  mapEl.querySelectorAll(".pin,.tip").forEach(e => e.remove());
+  const shown = D.filter(d => hasLoc(d) && matches(d)).sort((a,b) => isDone(a)-isDone(b));
+  const wl = shown.filter(d => !inIce(d)).map(d => ({d, p:pos(d, WORLD)})), il = shown.filter(inIce).map(d => ({d, p:pos(d, ICE)}));
+  spread(wl, w, w*136/360); spread(il, iw, iw*4/(12.4*ICE.k));
+  const pin = o => `<button type="button" class="pin${isDone(o.d)?"":" todo"}" style="--c:${cat(o.d).c};left:${o.p[0].toFixed(2)}%;top:${o.p[1].toFixed(2)}%" data-id="${esc(o.d.id)}" aria-label="${esc(o.d.titill)}, ${esc(o.d.stadur.nafn)}"></button>`;
+  mapEl.insertAdjacentHTML("beforeend", wl.map(pin).join("")); $("inset").insertAdjacentHTML("beforeend", il.map(pin).join(""));
+  const np = D.filter(d => !hasLoc(d) && matches(d));
+  $("nopl").innerHTML = np.length ? `<h3>Ekki bundið við stað</h3><ul>${np.map(d => `<li><button type="button" class="${isDone(d)?"":"todo"}" style="--c:${cat(d).c}" data-id="${esc(d.id)}">${esc(d.titill)}</button></li>`).join("")}</ul>` : "";
+}
+mapEl.addEventListener("pointerover", e => { const b = e.target.closest(".pin"); if (!b || e.pointerType === "touch") return; tip?.remove();
+  const r = b.getBoundingClientRect(), m = mapEl.getBoundingClientRect(); tip = document.createElement("div"); tip.className = "tip"; tip.textContent = byId[b.dataset.id].titill;
+  tip.style.left = clamp(r.left + r.width/2 - m.left, 80, m.width - 80) + "px"; tip.style.top = Math.max(44, r.top - m.top) + "px"; mapEl.appendChild(tip); });
+mapEl.addEventListener("pointerout", e => { if (e.target.closest(".pin")){ tip?.remove(); tip = null; } });
+new ResizeObserver(() => { if (S.view === "kort" && mapEl.clientWidth !== mapW) drawMap(); }).observe(mapEl);
+
+/* ── Atriði opnað ── */
+const dlg = $("dlg"); let lastPick = null;
+function open(id, drawn){
+  const d = byId[id]; if (!d) return;
+  const k = cat(d), dn = isDone(d), vi = VID.indexOf(d.video||"ekkert");
+  const media = d.myndband ? `<div class="dm pic"><video src="${esc(d.myndband)}"${d.mynd?` poster="${esc(d.mynd)}"`:""} controls playsinline muted loop></video></div>`
+    : d.mynd ? `<div class="dm pic"><img src="${esc(d.mynd)}" alt="${esc(d.titill)}"></div>` : `<div class="dm${dn?"":" todo"}" style="--rot:${rot(d)}deg">${stamp(d)}</div>`;
+  const mainCap = d.textar?.[d.myndband] || d.textar?.[d.mynd] || ""; dlg.dataset.id = d.id;
+  dlg.style.setProperty("--c", k.c);
+  dlg.innerHTML = `<button type="button" class="x" aria-label="Loka">×</button><div class="d">${media}<div class="dt">
+    <span class="badge${dn?"":" todo"}">${dn ? "Búið" : d.stada==="planad" ? "Planað" : "Draumur"}, ${esc((d.flokkur||"").toLowerCase())}</span>
+    <h2 id="dlg-h">${esc(d.titill)}</h2>
+    <div class="facts">${d.stadur?.nafn ? `<span>${esc(d.stadur.nafn)}</span>` : ""}${d.dags ? `<span>${dn ? "" : "Áætlað "}${esc(fdate(d.dags))}</span>` : ""}</div>
+    ${d.glosur ? `<p class="say">${esc(d.glosur)}</p>` : ""}
+    ${d.saga ? `<div class="saga">${String(d.saga).split(/\n\s*\n/).map(x => `<p>${esc(x.trim()).replace(/\n/g,"<br>")}</p>`).join("")}</div>` : ""}
+    ${Array.isArray(d.myndir) && d.myndir.length ? `<div class="shots">${(d.mynd || d.myndband ? [`<button type="button" class="on" data-main="1" aria-label="${d.myndband ? "Sýna myndbandið" : "Sýna forsíðumyndina"}">${d.mynd ? `<img src="${esc(d.mynd)}" alt="">` : ""}${d.myndband ? `<span class="play" aria-hidden="true"></span>` : ""}</button>`] : []).concat(d.myndir.map((m,i) => /\.(mp4|webm)$/i.test(m) ? `<button type="button" data-src="${esc(m)}" data-vid="1" aria-label="Spila myndband ${i+1}"><video src="${esc(m)}#t=0.5" muted playsinline preload="metadata"></video><span class="play" aria-hidden="true"></span></button>` : `<button type="button" data-src="${esc(m)}" aria-label="Sýna mynd ${i+1}"><img src="${esc(m)}" alt="" loading="lazy"></button>`)).join("")}</div>` : ""}
+    <p class="capt" id="capt"${mainCap ? "" : " hidden"}>${esc(mainCap)}</p>
+    ${hasLoc(d) ? `<div class="loc"><canvas id="lc" aria-hidden="true"></canvas><i></i></div>` : ""}
+    ${dn || vi > 0 ? `<ol class="vs" aria-label="Video: ${VIDLBL[d.video||"ekkert"].toLowerCase()}">${["Tekið upp","Klippt","Birt"].map((l,i) => `<li class="${vi>=i+1?"on":""}">${l}</li>`).join("")}</ol>` : ""}
+    <div class="acts">${d.instagram ? `<a href="${esc(d.instagram)}" target="_blank" rel="noopener">Horfa á Instagram</a>` : ""}${drawn ? `<button type="button" class="again">Draga annan</button>` : ""}</div>
+  </div></div>`;
+  if (!dlg.open) dlg.showModal();
+  dlg.scrollTop = 0;
+  if (hasLoc(d)){ const cv = $("lc"), w = cv.parentElement.clientWidth, la = d.stadur.lat, lo = LON(d), sy = inIce(d) ? 1.6 : 13, kk = Math.max(.25, Math.cos(la*Math.PI/180)), sx = sy*2.6/kk;
+    paint(cv, mkbox(lo-sx, lo+sx, la-sy, la+sy, kk), w); }
+  const v = dlg.querySelector("video"); if (v && !REDUCED) v.play().catch(()=>{});
+}
+function draw(){ const pool = rest.filter(d => d.id !== lastPick); if (!pool.length) return; const d = pool[Math.floor(Math.random()*pool.length)]; lastPick = d.id; open(d.id, true); }
+dlg.addEventListener("click", e => {
+  if (e.target === dlg || e.target.closest(".x")) return dlg.close();
+  if (e.target.closest(".again")) return draw();
+  const t = e.target.closest(".shots button"); if (!t) return;
+  const dm = dlg.querySelector(".dm"), v = dm.querySelector("video:not(.big)"); dm.querySelector(".big")?.remove(); let big = null;
+  dlg.querySelectorAll(".shots button").forEach(b => b.classList.toggle("on", b === t));
+  { const it = byId[dlg.dataset.id], cp = t.dataset.main ? (it.textar?.[it.myndband] || it.textar?.[it.mynd]) : it.textar?.[t.dataset.src], el = $("capt"); el.textContent = cp || ""; el.hidden = !cp; }
+  if (t.dataset.main){ dm.querySelectorAll(":scope > *").forEach(el => el.hidden = false); if (v && !REDUCED) v.play().catch(()=>{}); return; }
+  v?.pause(); dm.querySelectorAll(":scope > *:not(.big)").forEach(el => el.hidden = true);
+  big = document.createElement(t.dataset.vid ? "video" : "img"); big.className = "big"; big.src = t.dataset.src;
+  if (t.dataset.vid){ big.controls = true; big.playsInline = true; big.loop = true; } else big.alt = dlg.querySelector("#dlg-h").textContent;
+  dm.appendChild(big); if (t.dataset.vid) big.play().catch(()=>{});
+});
+dlg.addEventListener("close", () => { dlg.querySelectorAll("video").forEach(v => v.pause()); });
+
+/* ── Atburðir ── */
+function refresh(){ drawTools(); $("tiles").hidden = S.view !== "flisar"; $("kort").hidden = S.view !== "kort"; S.view === "flisar" ? drawTiles() : drawMap(); }
+const clear = () => { S.stada = "allt"; S.cat = "allt"; S.q = ""; $("q").value = ""; refresh(); };
+$("view").onclick = e => { const b = e.target.closest("button"); if (b){ S.view = b.dataset.v; refresh(); } };
+$("stada").onclick = e => { const b = e.target.closest("button"); if (b){ S.stada = b.dataset.v; refresh(); } };
+$("cats").onclick = e => { const b = e.target.closest("button"); if (b){ S.cat = S.cat === b.dataset.v ? "allt" : b.dataset.v; refresh(); } };
+$("q").oninput = e => { S.q = e.target.value.trim().toLowerCase(); S.view === "flisar" ? drawTiles() : drawMap(); };
+$("draw").onclick = draw;
+document.addEventListener("click", e => {
+  if (e.target.closest(".clr")) return clear();
+  const b = e.target.closest(".tile,.pin,.seg,.nopl button"); if (b && !dlg.contains(b)) open(b.dataset.id);
+});
+
+/* ── Video ── */
+$("pipe").innerHTML = VID.map(v => {
+  const its = ALL.filter(d => (d.video||"ekkert")===v && !(v==="ekkert" && d.stada!=="lokid"));
+  return `<div class="stg"><h3>${VIDLBL[v]}<b>${its.length}</b></h3>${its.length
+    ? `<ul>${its.map(d => `<li>${esc(d.titill)}${d.tegund==="stemning"?"<em>stemning</em>":""}</li>`).join("")}</ul>`
+    : `<p class="none">Ekkert hér ennþá.</p>`}</div>`;
+}).join("");
+
+refresh();
+})();
+</script>
+</body>
+</html>
