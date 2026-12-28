@@ -77,6 +77,20 @@
   .tile.haspic .cap{padding-top:14px}
   .tt{font-weight:600;font-size:17.5px;line-height:1.2;letter-spacing:-.015em}
   .tm{font-size:14px;color:var(--mut)}
+  .kr{display:inline-flex;gap:3px;margin-top:6px}
+  .kr i{width:14px;height:5px;border-radius:3px;background:var(--line)}
+  .kr i.on{background:var(--ink)}
+  .ferdir{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+  .ferd{border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:12px}
+  .ferd h3{margin:0;font-size:22px;font-weight:650;letter-spacing:-.02em}
+  .ferd .fm{margin:-8px 0 0;color:var(--mut);font-size:14.5px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
+  .ferd .fm .kr{margin:0}
+  .ferd ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+  .ferd button{height:34px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:14.5px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+  .ferd button::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--c)}
+  .ferd button.todo::before{background:#fff;box-shadow:inset 0 0 0 2px var(--c)}
+  .ferd .lika{margin:0;font-size:14.5px;color:var(--mut)}
+  .facts a{color:inherit;text-underline-offset:3px}
   .empty{padding:48px 0;color:var(--mut)}
   .empty button{display:block;margin-top:12px;height:38px;padding:0 16px;border:1px solid var(--ink);border-radius:10px;background:none;cursor:pointer}
 
@@ -185,6 +199,7 @@
     <a class="brand" href="#" aria-label="BucketLexinn, efst á síðu">BucketLexinn</a>
     <nav class="nav" aria-label="Aðalvalmynd">
       <a href="#safn">Listinn</a>
+      <a href="#ferdir">Ferðir</a>
       <a href="#video">Video</a>
       <a class="keep" href="ar.html">Ár í hnotskurn</a>
     </nav>
@@ -231,6 +246,14 @@
   </div>
 </main>
 
+<section class="wide" id="ferdir" hidden>
+  <div class="wrap">
+    <h2>Ferðir</h2>
+    <p class="sub">Stórar ferðir sem klára mörg atriði í einu. Verð er gróft mat frá Íslandi, með flugi og gistingu.</p>
+    <ul class="ferdir" id="ferdir-l"></ul>
+  </div>
+</section>
+
 <section class="wide" id="video">
   <div class="wrap">
     <h2>Video</h2>
@@ -265,6 +288,10 @@ const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const $ = id => document.getElementById(id);
 const byId = Object.fromEntries(ALL.map(d => [d.id, d]));
 const isDone = d => d.stada === "lokid";
+const FERDIR = window.FERDIR || [];
+const VERD = ["", "undir 100 þ. kr", "100–400 þ. kr", "400 þ.–1 m. kr", "yfir 1 m. kr"];
+const kr = v => v >= 1 && v <= 4 ? `<span class="kr" role="img" aria-label="Verðflokkur ${v} af 4, ${VERD[v]}" title="${VERD[v]} (gróft mat)">${[1,2,3,4].map(n => `<i${n <= v ? ' class="on"' : ""}></i>`).join("")}</span>` : "";
+const ferdOf = id => FERDIR.find(f => (f.atridi || []).includes(id));
 const hasLoc = d => d.stadur && d.stadur.lat != null;
 const LON = d => d.stadur.lon ?? d.stadur.lng;
 
@@ -331,7 +358,7 @@ function tile(d, i){
   const k = cat(d), pic = d.mynd || d.myndband;
   const art = pic ? `<span class="art pic">${d.mynd ? `<img src="${esc(d.mynd)}" alt="" loading="lazy">` : `<video src="${esc(d.myndband)}" muted playsinline preload="metadata"></video>`}${stamp(d)}</span>` : `<span class="art">${stamp(d)}</span>`;
   const meta = [d.stadur?.nafn, isDone(d) ? fdate(d.dags) : d.stada==="planad" ? "Planað" : ""].filter(Boolean).join(", ") || d.flokkur || "";
-  return `<li><button type="button" class="tile${isDone(d)?"":" todo"}${pic?" haspic":""}${first && isDone(d)?" hit":""}" style="--c:${k.c};--rot:${rot(d)}deg;--i:${i}" data-id="${esc(d.id)}">${art}<span class="cap"><span class="tt">${esc(d.titill)}</span><span class="tm">${esc(meta)}</span></span></button></li>`;
+  return `<li><button type="button" class="tile${isDone(d)?"":" todo"}${pic?" haspic":""}${first && isDone(d)?" hit":""}" style="--c:${k.c};--rot:${rot(d)}deg;--i:${i}" data-id="${esc(d.id)}">${art}<span class="cap"><span class="tt">${esc(d.titill)}</span><span class="tm">${esc(meta)}</span>${isDone(d) ? "" : kr(d.verd)}</span></button></li>`;
 }
 function drawTiles(){
   const a = done.filter(matches), b = rest.filter(matches);
@@ -399,7 +426,7 @@ function open(id, drawn){
   dlg.innerHTML = `<button type="button" class="x" aria-label="Loka">×</button><div class="d">${media}<div class="dt">
     <span class="badge${dn?"":" todo"}">${dn ? "Búið" : d.stada==="planad" ? "Planað" : "Draumur"}, ${esc((d.flokkur||"").toLowerCase())}</span>
     <h2 id="dlg-h">${esc(d.titill)}</h2>
-    <div class="facts">${d.stadur?.nafn ? `<span>${esc(d.stadur.nafn)}</span>` : ""}${d.dags ? `<span>${dn ? "" : "Áætlað "}${esc(fdate(d.dags))}</span>` : ""}</div>
+    <div class="facts">${d.stadur?.nafn ? `<span>${esc(d.stadur.nafn)}</span>` : ""}${d.dags ? `<span>${dn ? "" : "Áætlað "}${esc(fdate(d.dags))}</span>` : ""}${!dn && VERD[d.verd] ? `<span>Um ${VERD[d.verd]}</span>` : ""}${ferdOf(d.id) ? `<span>Í ferðinni <a href="#ferdir" class="tilferd">${esc(ferdOf(d.id).titill)}</a></span>` : ""}</div>
     ${d.glosur ? `<p class="say">${esc(d.glosur)}</p>` : ""}
     ${d.saga ? `<div class="saga">${String(d.saga).split(/\n\s*\n/).map(x => `<p>${esc(x.trim()).replace(/\n/g,"<br>")}</p>`).join("")}</div>` : ""}
     ${Array.isArray(d.myndir) && d.myndir.length ? `<div class="shots">${(d.mynd || d.myndband ? [`<button type="button" class="on" data-main="1" aria-label="${d.myndband ? "Sýna myndbandið" : "Sýna forsíðumyndina"}">${d.mynd ? `<img src="${esc(d.mynd)}" alt="">` : ""}${d.myndband ? `<span class="play" aria-hidden="true"></span>` : ""}</button>`] : []).concat(d.myndir.map((m,i) => /\.(mp4|webm)$/i.test(m) ? `<button type="button" data-src="${esc(m)}" data-vid="1" aria-label="Spila myndband ${i+1}"><video src="${esc(m)}#t=0.5" muted playsinline preload="metadata"></video><span class="play" aria-hidden="true"></span></button>` : `<button type="button" data-src="${esc(m)}" aria-label="Sýna mynd ${i+1}"><img src="${esc(m)}" alt="" loading="lazy"></button>`)).join("")}</div>` : ""}
@@ -418,6 +445,7 @@ function draw(){ const pool = rest.filter(d => d.id !== lastPick); if (!pool.len
 dlg.addEventListener("click", e => {
   if (e.target === dlg || e.target.closest(".x")) return dlg.close();
   if (e.target.closest(".again")) return draw();
+  if (e.target.closest(".tilferd")) return dlg.close();
   const t = e.target.closest(".shots button"); if (!t) return;
   const dm = dlg.querySelector(".dm"), v = dm.querySelector("video:not(.big)"); dm.querySelector(".big")?.remove(); let big = null;
   dlg.querySelectorAll(".shots button").forEach(b => b.classList.toggle("on", b === t));
@@ -440,8 +468,19 @@ $("q").oninput = e => { S.q = e.target.value.trim().toLowerCase(); S.view === "f
 $("draw").onclick = draw;
 document.addEventListener("click", e => {
   if (e.target.closest(".clr")) return clear();
-  const b = e.target.closest(".tile,.pin,.seg,.nopl button"); if (b && !dlg.contains(b)) open(b.dataset.id);
+  const b = e.target.closest(".tile,.pin,.seg,.nopl button,.ferd button"); if (b && !dlg.contains(b)) open(b.dataset.id);
 });
+
+/* ── Ferðir ── */
+if (FERDIR.length){
+  $("ferdir").hidden = false;
+  $("ferdir-l").innerHTML = FERDIR.map(f => {
+    const its = (f.atridi || []).map(id => byId[id]).filter(Boolean);
+    return `<li class="ferd"><h3>${esc(f.titill)}</h3><p class="fm">${[f.lengd, VERD[f.verd]].filter(Boolean).map(esc).join(" · ")}${kr(f.verd)}</p>
+      ${its.length ? `<ul>${its.map(d => `<li><button type="button" class="${isDone(d)?"":"todo"}" style="--c:${cat(d).c}" data-id="${esc(d.id)}">${esc(d.titill)}</button></li>`).join("")}</ul>` : ""}
+      ${f.lika?.length ? `<p class="lika">Líka: ${f.lika.map(esc).join(", ")}</p>` : ""}</li>`;
+  }).join("");
+}
 
 /* ── Video ── */
 $("pipe").innerHTML = VID.map(v => {
