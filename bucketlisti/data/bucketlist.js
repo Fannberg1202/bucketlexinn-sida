@@ -231,6 +231,9 @@ window.BUCKET = [
     stadur: { nafn: "Raja Ampat, Indónesíu", lat: -0.50, lng: 130.50 }, video: "ekkert", verd: 4 },
   { id: "serengeti", titill: "Safari í Serengeti", flokkur: "Upplifun", stada: "draumur",
     stadur: { nafn: "Serengeti, Tansaníu", lat: -2.33, lng: 34.83 }, video: "ekkert", verd: 2 },
+  { id: "mont-blanc", titill: "Ganga á Mont Blanc", flokkur: "Áskorun", stada: "draumur",
+    stadur: { nafn: "Chamonix, Frakklandi", lat: 45.83, lng: 6.86 }, video: "ekkert", verd: 2,
+    glosur: "4.808 m, hæsta fjall Alpanna. Tímabilið er júní–september." },
   { id: "loftbelgur", titill: "Loftbelgsflug yfir Kappadókíu", flokkur: "Upplifun", stada: "draumur",
     stadur: { nafn: "Kappadókía, Tyrklandi", lat: 38.64, lng: 34.83 }, video: "ekkert", verd: 2 }
 ];
