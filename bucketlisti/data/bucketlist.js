@@ -250,3 +250,12 @@ window.FERDIR = [
     atridi: ["japan", "backflip-snjobretti"],
     lika: ["Fuji-fjall", "Heitir hverir", "Menning og matur"] }
 ];
+
+// Löndin sem Alexander hefur komið til (ISO-kóði: nafn) og fylkin í Bandaríkjunum (nafn á ensku eins og í lond.json: nafn á síðunni).
+// Kortin eru í data/lond.json (Natural Earth 1:50m og US Census, einfölduð).
+window.LOND = {
+  lond: { AUT: "Austurríki", BHS: "Bahamaeyjar", BEL: "Belgía", HRV: "Króatía", DNK: "Danmörk", FRA: "Frakkland", DEU: "Þýskaland",
+    GRC: "Grikkland", ISL: "Ísland", ITA: "Ítalía", NOR: "Noregur", ESP: "Spánn", SWE: "Svíþjóð", GBR: "Bretland", USA: "Bandaríkin" },
+  fylki: { "Massachusetts": "Massachusetts", "Connecticut": "Connecticut", "New Jersey": "New Jersey", "Illinois": "Illinois",
+    "New Hampshire": "New Hampshire", "New York": "New York", "Florida": "Flórída" }
+};

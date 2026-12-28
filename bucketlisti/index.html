@@ -91,6 +91,15 @@
   .ferd button.todo::before{background:#fff;box-shadow:inset 0 0 0 2px var(--c)}
   .ferd .lika{margin:0;font-size:14.5px;color:var(--mut)}
   .facts a{color:inherit;text-underline-offset:3px}
+  .geo{margin-top:28px;display:grid;grid-template-columns:5fr 3fr;gap:14px}
+  .geo figure{margin:0;background:var(--sea);border-radius:16px;overflow:hidden;position:relative}
+  .geo figure.heimur{grid-column:1/-1}
+  .geo canvas{display:block;width:100%;height:auto}
+  .geo figcaption{position:absolute;left:14px;bottom:10px;font-size:14px;font-weight:600;color:var(--mut)}
+  .lnd{margin:22px 0 0;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px}
+  .lnd h3{width:100%;margin:10px 0 2px;font-size:15px;font-weight:600;color:var(--mut)}
+  .lnd span{display:inline-flex;align-items:center;gap:7px}
+  .lnd span::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--fa)}
   .empty{padding:48px 0;color:var(--mut)}
   .empty button{display:block;margin-top:12px;height:38px;padding:0 16px;border:1px solid var(--ink);border-radius:10px;background:none;cursor:pointer}
 
@@ -180,6 +189,7 @@
     .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
     .tt{font-size:15.5px} .cap{padding:0 12px 13px}
     .pipe{grid-template-columns:1fr 1fr}
+    .geo{grid-template-columns:1fr;gap:10px}
     .d{grid-template-columns:1fr}
     .dm{min-height:0;padding:24px} .dm svg{width:170px}
     .dm.pic{min-height:0}
@@ -200,6 +210,7 @@
     <nav class="nav" aria-label="Aðalvalmynd">
       <a href="#safn">Listinn</a>
       <a href="#ferdir">Ferðir</a>
+      <a href="#londin">Löndin</a>
       <a href="#video">Video</a>
       <a class="keep" href="ar.html">Ár í hnotskurn</a>
     </nav>
@@ -251,6 +262,19 @@
     <h2>Ferðir</h2>
     <p class="sub">Stórar ferðir sem klára mörg atriði í einu. Verð er gróft mat frá Íslandi, með flugi og gistingu.</p>
     <ul class="ferdir" id="ferdir-l"></ul>
+  </div>
+</section>
+
+<section class="wide" id="londin" hidden>
+  <div class="wrap">
+    <h2>Löndin</h2>
+    <p class="sub" id="lond-sum"></p>
+    <div class="geo">
+      <figure class="heimur"><canvas id="gw" role="img" aria-label="Heimskort með löndunum sem Alexander hefur komið til"></canvas></figure>
+      <figure><canvas id="ge" aria-hidden="true"></canvas><figcaption>Evrópa</figcaption></figure>
+      <figure><canvas id="gu" role="img" aria-label="Kort af Bandaríkjunum með fylkjunum sem Alexander hefur komið til"></canvas><figcaption>Bandaríkin</figcaption></figure>
+    </div>
+    <div class="lnd" id="lond-l"></div>
   </div>
 </section>
 
@@ -480,6 +504,48 @@ if (FERDIR.length){
       ${its.length ? `<ul>${its.map(d => `<li><button type="button" class="${isDone(d)?"":"todo"}" style="--c:${cat(d).c}" data-id="${esc(d.id)}">${esc(d.titill)}</button></li>`).join("")}</ul>` : ""}
       ${f.lika?.length ? `<p class="lika">Líka: ${f.lika.map(esc).join(", ")}</p>` : ""}</li>`;
   }).join("");
+}
+
+/* ── Löndin ── */
+const LOND = window.LOND;
+if (LOND){
+  const sec = $("londin"), FA = "#0f9a6c", nl = Object.keys(LOND.lond).length, nf = Object.keys(LOND.fylki || {}).length;
+  sec.hidden = false; sec.style.setProperty("--fa", FA);
+  $("lond-sum").textContent = `${nl} lönd${nf ? ` og ${nf} fylki í Bandaríkjunum` : ""}.`;
+  const nofn = o => Object.values(o).sort((a,b) => a.localeCompare(b,"is")).map(n => `<span>${esc(n)}</span>`).join("");
+  $("lond-l").innerHTML = `<h3>Lönd</h3>${nofn(LOND.lond)}${nf ? `<h3>Fylki</h3>${nofn(LOND.fylki)}` : ""}`;
+  const R = Math.PI/180;
+  // Albers fyrir Bandaríkin (staðalbreiddir 29,5° og 45,5°)
+  const n_ = (Math.sin(29.5*R)+Math.sin(45.5*R))/2, C_ = Math.cos(29.5*R)**2 + 2*n_*Math.sin(29.5*R), r0 = Math.sqrt(C_-2*n_*Math.sin(37.5*R))/n_;
+  const albers = (lo, la) => { const r = Math.sqrt(C_-2*n_*Math.sin(la*R))/n_, t = n_*(lo+96)*R; return [r*Math.sin(t), r0 - r*Math.cos(t)]; };
+  const eq = k => (lo, la) => [lo, la*k];
+  function geo(cv, shapes, proj, box, hit){
+    const w = cv.parentElement.clientWidth; if (!w) return;
+    const [x0,x1,y0,y1] = box, h = w*(y1-y0)/(x1-x0), dpr = Math.min(2, devicePixelRatio||1);
+    cv.width = Math.round(w*dpr); cv.height = Math.round(h*dpr); cv.style.aspectRatio = `${w}/${h}`;
+    const c = cv.getContext("2d"); c.setTransform(dpr,0,0,dpr,0,0); c.lineJoin = "round";
+    for (const [key, rings] of shapes){
+      c.beginPath();
+      for (const r of rings){
+        const sh = box.wrap && r[0] < box.wrap ? 360 : 0;
+        for (let i = 0; i < r.length; i += 2){ const [X,Y] = proj(r[i]+sh, r[i+1]); const px = (X-x0)/(x1-x0)*w, py = (y1-Y)/(y1-y0)*h; i ? c.lineTo(px,py) : c.moveTo(px,py); }
+        c.closePath(); }
+      c.fillStyle = hit(key) ? FA : "#fff"; c.fill("evenodd"); c.strokeStyle = hit(key) ? "#0b7a55" : "#c3cfdb"; c.lineWidth = .7; c.stroke();
+    }
+  }
+  let G = null;
+  const teikna = () => { if (!G) return;
+    const kE = Math.cos(50*R), kW = 1, inL = k => k in LOND.lond, inF = k => k in (LOND.fylki||{});
+    geo($("gw"), G.lond, eq(kW), Object.assign([-169, 191, -56*kW, 80*kW], {wrap:-169}), inL);
+    geo($("ge"), G.lond, eq(kE), [-25, 35, 33.5*kE, 71.5*kE], inL);
+    if (!G.ub){ const B = [1e9,-1e9,1e9,-1e9]; for (const [,rs] of G.fylki) for (const r of rs) for (let i = 0; i < r.length; i += 2){ const [X,Y] = albers(r[i], r[i+1]); B[0] = Math.min(B[0],X); B[1] = Math.max(B[1],X); B[2] = Math.min(B[2],Y); B[3] = Math.max(B[3],Y); }
+      const m = (B[1]-B[0])*.03; G.ub = [B[0]-m, B[1]+m, B[2]-m, B[3]+m*2.5]; }
+    geo($("gu"), G.fylki, albers, G.ub, inF);
+  };
+  new IntersectionObserver((e, o) => { if (!e[0].isIntersecting) return; o.disconnect();
+    fetch("data/lond.json").then(r => r.json()).then(g => { G = g; teikna(); }).catch(() => { sec.querySelector(".geo").hidden = true; });
+  }, {rootMargin:"600px"}).observe(sec);
+  let gw0 = 0; new ResizeObserver(() => { const w = sec.clientWidth; if (w !== gw0){ gw0 = w; teikna(); } }).observe(sec);
 }
 
 /* ── Video ── */
