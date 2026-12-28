@@ -91,15 +91,27 @@
   .ferd button.todo::before{background:#fff;box-shadow:inset 0 0 0 2px var(--c)}
   .ferd .lika{margin:0;font-size:14.5px;color:var(--mut)}
   .facts a{color:inherit;text-underline-offset:3px}
-  .geo{margin-top:28px;display:grid;grid-template-columns:5fr 3fr;gap:14px}
-  .geo figure{margin:0;background:var(--sea);border-radius:16px;overflow:hidden;position:relative}
-  .geo figure.heimur{grid-column:1/-1}
-  .geo canvas{display:block;width:100%;height:auto}
-  .geo figcaption{position:absolute;left:14px;bottom:10px;font-size:14px;font-weight:600;color:var(--mut)}
-  .lnd{margin:22px 0 0;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px}
-  .lnd h3{width:100%;margin:10px 0 2px;font-size:15px;font-weight:600;color:var(--mut)}
-  .lnd span{display:inline-flex;align-items:center;gap:7px}
-  .lnd span::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--fa)}
+  .hm{position:relative;margin-top:28px;aspect-ratio:1.75;background:var(--sea);border-radius:16px;overflow:hidden;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+  .hm.drag{cursor:grabbing}
+  .hm canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+  .hmt{position:absolute;z-index:3;pointer-events:none;transform:translate(-50%,calc(-100% - 14px));background:var(--ink);color:#fff;padding:8px 12px 8px 12px;border-radius:10px;white-space:nowrap;box-shadow:0 8px 24px -10px rgba(20,33,61,.6);line-height:1.25}
+  .hmt b{display:block;font-size:15.5px;font-weight:650;letter-spacing:-.01em}
+  .hmt span{font-size:13px;color:#aeb9cc}
+  .hmt.v{border-left:5px solid var(--c)}
+  .hmz{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:6px}
+  .hmz button{width:40px;height:40px;border:0;border-radius:11px;background:#fff;font-size:20px;line-height:1;cursor:pointer;box-shadow:0 2px 10px -4px rgba(20,33,61,.35);display:grid;place-items:center}
+  .hmz button:hover{background:var(--soft)}
+  .hmh{position:absolute;left:12px;bottom:12px;margin:0;font-size:13px;color:var(--mut);background:rgba(255,255,255,.85);padding:5px 10px;border-radius:8px;pointer-events:none;transition:opacity .5s}
+  .hmh.burt{opacity:0}
+  .alfur{margin-top:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px 34px}
+  .alfa h3{margin:0}
+  .alfa h3 button{display:inline-flex;align-items:center;gap:9px;border:0;background:none;padding:0;font-size:17px;font-weight:650;letter-spacing:-.01em;cursor:pointer}
+  .alfa h3 button::before{content:"";width:12px;height:12px;border-radius:4px;background:var(--c)}
+  .alfa h3 b{font-weight:500;color:var(--mut);font-size:15px}
+  .alfa h3 button:hover{text-decoration:underline;text-underline-offset:4px}
+  .alfa ul{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+  .alfa li button,.alfa li span{display:inline-flex;align-items:center;height:32px;padding:0 11px;border:1px solid var(--line);border-radius:9px;background:#fff;font-size:14.5px;cursor:pointer;transition:background .15s,border-color .15s}
+  .alfa li button:hover{border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,#fff)}
   .empty{padding:48px 0;color:var(--mut)}
   .empty button{display:block;margin-top:12px;height:38px;padding:0 16px;border:1px solid var(--ink);border-radius:10px;background:none;cursor:pointer}
 
@@ -189,7 +201,7 @@
     .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
     .tt{font-size:15.5px} .cap{padding:0 12px 13px}
     .pipe{grid-template-columns:1fr 1fr}
-    .geo{grid-template-columns:1fr;gap:10px}
+    .hm{aspect-ratio:1/1.05}
     .d{grid-template-columns:1fr}
     .dm{min-height:0;padding:24px} .dm svg{width:170px}
     .dm.pic{min-height:0}
@@ -269,12 +281,13 @@
   <div class="wrap">
     <h2>Löndin</h2>
     <p class="sub" id="lond-sum"></p>
-    <div class="geo">
-      <figure class="heimur"><canvas id="gw" role="img" aria-label="Heimskort með löndunum sem Alexander hefur komið til"></canvas></figure>
-      <figure><canvas id="ge" aria-hidden="true"></canvas><figcaption>Evrópa</figcaption></figure>
-      <figure><canvas id="gu" role="img" aria-label="Kort af Bandaríkjunum með fylkjunum sem Alexander hefur komið til"></canvas><figcaption>Bandaríkin</figcaption></figure>
+    <div class="hm" id="hm">
+      <canvas id="hmc" role="img" aria-label="Gagnvirkt heimskort. Löndin sem Alexander hefur komið til eru lituð eftir heimsálfu; listinn er fyrir neðan kortið."></canvas>
+      <div class="hmt" id="hmt" hidden></div>
+      <div class="hmz"><button type="button" id="hz-inn" aria-label="Súmma inn">+</button><button type="button" id="hz-ut" aria-label="Súmma út">−</button><button type="button" id="hz-heim" aria-label="Sýna allan heiminn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg></button></div>
+      <p class="hmh" id="hmh"></p>
     </div>
-    <div class="lnd" id="lond-l"></div>
+    <div class="alfur" id="alfur"></div>
   </div>
 </section>
 
@@ -506,46 +519,171 @@ if (FERDIR.length){
   }).join("");
 }
 
-/* ── Löndin ── */
+/* ── Löndin: gagnvirkt heimskort ── */
 const LOND = window.LOND;
 if (LOND){
-  const sec = $("londin"), FA = "#0f9a6c", nl = Object.keys(LOND.lond).length, nf = Object.keys(LOND.fylki || {}).length;
-  sec.hidden = false; sec.style.setProperty("--fa", FA);
-  $("lond-sum").textContent = `${nl} lönd${nf ? ` og ${nf} fylki í Bandaríkjunum` : ""}.`;
-  const nofn = o => Object.values(o).sort((a,b) => a.localeCompare(b,"is")).map(n => `<span>${esc(n)}</span>`).join("");
-  $("lond-l").innerHTML = `<h3>Lönd</h3>${nofn(LOND.lond)}${nf ? `<h3>Fylki</h3>${nofn(LOND.fylki)}` : ""}`;
-  const R = Math.PI/180;
-  // Albers fyrir Bandaríkin (staðalbreiddir 29,5° og 45,5°)
-  const n_ = (Math.sin(29.5*R)+Math.sin(45.5*R))/2, C_ = Math.cos(29.5*R)**2 + 2*n_*Math.sin(29.5*R), r0 = Math.sqrt(C_-2*n_*Math.sin(37.5*R))/n_;
-  const albers = (lo, la) => { const r = Math.sqrt(C_-2*n_*Math.sin(la*R))/n_, t = n_*(lo+96)*R; return [r*Math.sin(t), r0 - r*Math.cos(t)]; };
-  const eq = k => (lo, la) => [lo, la*k];
-  function geo(cv, shapes, proj, box, hit){
-    const w = cv.parentElement.clientWidth; if (!w) return;
-    const [x0,x1,y0,y1] = box, h = w*(y1-y0)/(x1-x0), dpr = Math.min(2, devicePixelRatio||1);
-    cv.width = Math.round(w*dpr); cv.height = Math.round(h*dpr); cv.style.aspectRatio = `${w}/${h}`;
-    const c = cv.getContext("2d"); c.setTransform(dpr,0,0,dpr,0,0); c.lineJoin = "round";
-    for (const [key, rings] of shapes){
-      c.beginPath();
-      for (const r of rings){
-        const sh = box.wrap && r[0] < box.wrap ? 360 : 0;
-        for (let i = 0; i < r.length; i += 2){ const [X,Y] = proj(r[i]+sh, r[i+1]); const px = (X-x0)/(x1-x0)*w, py = (y1-Y)/(y1-y0)*h; i ? c.lineTo(px,py) : c.moveTo(px,py); }
-        c.closePath(); }
-      c.fillStyle = hit(key) ? FA : "#fff"; c.fill("evenodd"); c.strokeStyle = hit(key) ? "#0b7a55" : "#c3cfdb"; c.lineWidth = .7; c.stroke();
-    }
+  const sec = $("londin"), box = $("hm"), cv = $("hmc"), ctx = cv.getContext("2d"), tipEl = $("hmt"), hint = $("hmh");
+  const ALFUR = {EU:["Evrópa","#1769e0"], NA:["Norður-Ameríka","#e8452c"], SA:["Suður-Ameríka","#d98a00"], AS:["Asía","#c2389f"], AF:["Afríka","#0f9a6c"], OC:["Eyjaálfa","#0e8fa8"]};
+  const VIEW = {EU:[-25,34,45,71.5], NA:[-170,7,-50,72], SA:[-82,-56,-34,13], AS:[25,-11,150,56], AF:[-18,-35,52,38], OC:[110,-48,180,0], US:[-125,24,-66,49.5]};
+  const FYLKI = LOND.fylki || {}, nl = Object.keys(LOND.lond).length, nf = Object.keys(FYLKI).length;
+  const tint = (c, p) => { const n = parseInt(c.slice(1), 16), m = v => Math.round(255 + (v - 255)*p/100); return `rgb(${m(n >> 16)},${m(n >> 8 & 255)},${m(n & 255)})`; };
+  const PI = Math.PI, R = PI/180, mY = la => -Math.log(Math.tan(PI/4 + clamp(la,-85,85)*R/2));
+  const Y0 = mY(84), Y1 = mY(-58);
+  const COARSE = matchMedia("(pointer: coarse)").matches;
+  sec.hidden = false;
+  hint.textContent = COARSE ? "Dragðu og klíptu · ýttu á land" : "Dragðu til að færa · skrunaðu til að súmma";
+
+  let C = [], S = [], US = null, borders = null, sborders = null, votn = null, hov = null, W = 0, H = 0, dpr = 1, k = 1, k0 = 1, ox = 0, oy = 0, ready = false;
+  function prep(rings){
+    const p = new Path2D(), rr = [], b = [1e9,-1e9,1e9,-1e9];
+    for (const r of rings){ const a = new Float32Array(r.length);
+      for (let i = 0; i < r.length; i += 2){ const x = r[i]*R, y = mY(r[i+1]); a[i] = x; a[i+1] = y; i ? p.lineTo(x,y) : p.moveTo(x,y);
+        if (x < b[0]) b[0] = x; if (x > b[1]) b[1] = x; if (y < b[2]) b[2] = y; if (y > b[3]) b[3] = y; }
+      p.closePath(); rr.push(a); }
+    return {p, rr, b};
   }
-  let G = null;
-  const teikna = () => { if (!G) return;
-    const kE = Math.cos(50*R), kW = 1, inL = k => k in LOND.lond, inF = k => k in (LOND.fylki||{});
-    geo($("gw"), G.lond, eq(kW), Object.assign([-169, 191, -56*kW, 80*kW], {wrap:-169}), inL);
-    geo($("ge"), G.lond, eq(kE), [-25, 35, 33.5*kE, 71.5*kE], inL);
-    if (!G.ub){ const B = [1e9,-1e9,1e9,-1e9]; for (const [,rs] of G.fylki) for (const r of rs) for (let i = 0; i < r.length; i += 2){ const [X,Y] = albers(r[i], r[i+1]); B[0] = Math.min(B[0],X); B[1] = Math.max(B[1],X); B[2] = Math.min(B[2],Y); B[3] = Math.max(B[3],Y); }
-      const m = (B[1]-B[0])*.03; G.ub = [B[0]-m, B[1]+m, B[2]-m, B[3]+m*2.5]; }
-    geo($("gu"), G.fylki, albers, G.ub, inF);
+  const inni = (o, x, y) => { if (x < o.b[0] || x > o.b[1] || y < o.b[2] || y > o.b[3]) return false; let c = false;
+    for (const r of o.rr) for (let i = 0, j = r.length-2; i < r.length; j = i, i += 2){ const yi = r[i+1], yj = r[j+1]; if ((yi > y) !== (yj > y) && x < (r[j]-r[i])*(y-yi)/(yj-yi) + r[i]) c = !c; }
+    return c; };
+  const vb = v => [v[0]*R, v[2]*R, mY(v[3]), mY(v[1])];
+
+  /* sýn */
+  const fylkiA = () => clamp((k/k0 - 2.2)/1.2, 0, 1);
+  function festa(){
+    if (2*PI*k <= W) ox = W/2; else { if (ox - PI*k > 0) ox = PI*k; if (ox + PI*k < W) ox = W - PI*k; }
+    if ((Y1-Y0)*k <= H) oy = H/2 - (Y0+Y1)/2*k; else { if (oy + Y0*k > 0) oy = -Y0*k; if (oy + Y1*k < H) oy = H - Y1*k; }
+    cv.style.touchAction = k > k0*1.02 ? "none" : "pan-y";
+  }
+  function heim(){ k = k0; festa(); }
+  function staerd(){
+    const cx = W ? (W/2 - ox)/k : 0, cy = W ? (H/2 - oy)/k : (Y0+Y1)/2, rel = W ? k/k0 : 1;
+    W = box.clientWidth; H = box.clientHeight; dpr = Math.min(2, devicePixelRatio || 1);
+    cv.width = Math.round(W*dpr); cv.height = Math.round(H*dpr);
+    k0 = Math.min(W/(2*PI), H/(Y1-Y0)); k = k0*rel; ox = W/2 - cx*k; oy = H/2 - cy*k; festa(); teikna();
+  }
+  let raf = 0; const teikna = () => { if (!raf) raf = requestAnimationFrame(mala); };
+  function mala(){
+    raf = 0; if (!ready || !W) return;
+    ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,W,H);
+    ctx.setTransform(dpr*k,0,0,dpr*k,dpr*ox,dpr*oy); ctx.lineJoin = "round";
+    for (const c of C){ ctx.fillStyle = c.v ? c.col : c === hov ? c.ljos : "#fff"; ctx.fill(c.p, "evenodd"); }
+    ctx.lineWidth = .8/k; ctx.strokeStyle = "#c3cfdb"; ctx.stroke(borders);
+    if (votn){ ctx.fillStyle = "#e8f0f7"; ctx.fill(votn, "evenodd"); ctx.stroke(votn); }
+    const a = fylkiA();
+    if (a > 0){
+      ctx.globalAlpha = a;
+      for (const s of S){ ctx.fillStyle = s.v ? ALFUR.NA[1] : s === hov ? tint(ALFUR.NA[1], 28) : tint(ALFUR.NA[1], 14); ctx.fill(s.p, "evenodd"); }
+      ctx.lineWidth = 1/k; ctx.strokeStyle = "#fff"; ctx.stroke(sborders); ctx.globalAlpha = 1;
+    }
+    if (hov){ ctx.lineWidth = 1.8/k; ctx.strokeStyle = "#14213d"; ctx.stroke(hov.p); }
+  }
+
+  /* nöfn og spjald */
+  const nafn = c => c.fylki ? (FYLKI[c.n] || c.n) : (LOND.lond[c.a3] || c.n);
+  function finna(px, py){
+    const x = (px - ox)/k, y = (py - oy)/k;
+    if (fylkiA() > .5 && US && inni(US, x, y)) for (const s of S) if (inni(s, x, y)) return s;
+    for (const c of C) if (inni(c, x, y)) return c;
+    return null;
+  }
+  function syna(o, px, py){
+    if (!o){ tipEl.hidden = true; return; }
+    const al = o.fylki ? "Bandaríkin" : (ALFUR[o.al]?.[0] || "");
+    tipEl.innerHTML = `<b>${esc(nafn(o))}</b><span>${[al, o.v ? "Komið" : ""].filter(Boolean).map(esc).join(" · ")}</span>`;
+    tipEl.style.setProperty("--c", o.v ? (o.fylki ? ALFUR.NA[1] : o.col) : "transparent");
+    tipEl.classList.toggle("v", !!o.v); tipEl.hidden = false;
+    const tw = tipEl.offsetWidth, th = tipEl.offsetHeight;
+    tipEl.style.left = clamp(px, tw/2 + 6, W - tw/2 - 6) + "px"; tipEl.style.top = Math.max(th + 20, py) + "px";
+  }
+  const nyttHov = o => { if (o !== hov){ hov = o; teikna(); } };
+
+  /* flug */
+  let flug = 0;
+  function fljuga(b, eftir){
+    const tk = clamp(Math.min(W/(b[1]-b[0]), H/(b[3]-b[2]))*.8, k0, k0*24), tx = (b[0]+b[1])/2, ty = (b[2]+b[3])/2;
+    const sk = k, sx = (W/2 - ox)/k, sy = (H/2 - oy)/k, t0 = performance.now(), dur = REDUCED ? 0 : 750, id = ++flug;
+    const step = now => { if (id !== flug) return; const t = dur ? Math.min(1, (now - t0)/dur) : 1, e = t < .5 ? 4*t*t*t : 1 - (-2*t + 2)**3/2;
+      k = Math.exp(Math.log(sk) + (Math.log(tk) - Math.log(sk))*e); ox = W/2 - (sx + (tx - sx)*e)*k; oy = H/2 - (sy + (ty - sy)*e)*k; festa(); mala();
+      if (t < 1) requestAnimationFrame(step); else eftir?.(); };
+    tipEl.hidden = true; requestAnimationFrame(step);
+  }
+  const zoom = (px, py, f) => { flug++; const mx = (px - ox)/k, my = (py - oy)/k; k = clamp(k*f, k0, k0*24); ox = px - mx*k; oy = py - my*k; festa(); teikna(); };
+  const burtHint = () => hint.classList.add("burt");
+
+  /* bendingar */
+  const pts = new Map(); let drag = null, moved = false, pinch = null, virkt = false;
+  const rel = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  const pinchNu = () => { const [a, b] = [...pts.values()]; return {cx:(a[0]+b[0])/2, cy:(a[1]+b[1])/2, d:Math.hypot(a[0]-b[0], a[1]-b[1]) || 1}; };
+  cv.addEventListener("pointerdown", e => {
+    if (!ready) return; flug++; virkt = true; burtHint(); cv.setPointerCapture(e.pointerId); pts.set(e.pointerId, rel(e));
+    if (pts.size === 1){ drag = rel(e); moved = false; }
+    else if (pts.size === 2){ const p = pinchNu(); pinch = {...p, k, mx:(p.cx - ox)/k, my:(p.cy - oy)/k}; drag = null; moved = true; tipEl.hidden = true; }
+  });
+  cv.addEventListener("pointermove", e => {
+    if (!ready) return; const [px, py] = rel(e);
+    if (pts.has(e.pointerId)){
+      pts.set(e.pointerId, [px, py]);
+      if (pinch && pts.size >= 2){ const p = pinchNu(); k = clamp(pinch.k*p.d/pinch.d, k0, k0*24); ox = p.cx - pinch.mx*k; oy = p.cy - pinch.my*k; festa(); teikna(); return; }
+      if (drag){ const dx = px - drag[0], dy = py - drag[1]; if (!moved && Math.hypot(dx, dy) < 5) return;
+        if (!moved){ moved = true; box.classList.add("drag"); tipEl.hidden = true; } ox += dx; oy += dy; drag = [px, py]; festa(); teikna(); return; }
+    }
+    if (e.pointerType === "mouse" && !pts.size){ const o = finna(px, py); nyttHov(o); syna(o, px, py); }
+  });
+  const upp = e => {
+    if (!pts.has(e.pointerId)) return; pts.delete(e.pointerId); box.classList.remove("drag");
+    if (pts.size < 2) pinch = null;
+    if (pts.size === 1){ drag = [...pts.values()][0]; return; }
+    drag = null;
+    if (!moved && e.type === "pointerup"){ const [px, py] = rel(e), o = finna(px, py); nyttHov(o); syna(o, px, py); }
   };
-  new IntersectionObserver((e, o) => { if (!e[0].isIntersecting) return; o.disconnect();
-    fetch("data/lond.json").then(r => r.json()).then(g => { G = g; teikna(); }).catch(() => { sec.querySelector(".geo").hidden = true; });
+  cv.addEventListener("pointerup", upp); cv.addEventListener("pointercancel", upp);
+  cv.addEventListener("pointerleave", e => { if (e.pointerType === "mouse"){ virkt = false; tipEl.hidden = true; nyttHov(null); } });
+  cv.addEventListener("dblclick", e => { const [px, py] = rel(e); zoom(px, py, 2); });
+  cv.addEventListener("wheel", e => {
+    if (!ready) return;
+    if (!(e.ctrlKey || virkt)){ hint.textContent = "Smelltu á kortið til að súmma með skruni"; hint.classList.remove("burt"); return; }
+    e.preventDefault(); burtHint(); const [px, py] = rel(e); zoom(px, py, Math.exp(-e.deltaY*(e.ctrlKey ? .01 : .0018)));
+  }, {passive:false});
+  $("hz-inn").onclick = () => zoom(W/2, H/2, 1.8);
+  $("hz-ut").onclick = () => zoom(W/2, H/2, 1/1.8);
+  $("hz-heim").onclick = () => { nyttHov(null); fljuga([-PI, PI, Y0, Y1]); };
+
+  /* listinn undir kortinu */
+  function listi(){
+    const grp = {};
+    for (const [a3, n] of Object.entries(LOND.lond)){ const c = C.find(c => c.a3 === a3); (grp[c?.al || "?"] ||= []).push([a3, n]); }
+    const alfur = Object.keys(grp).filter(a => ALFUR[a]).sort((a, b) => grp[b].length - grp[a].length);
+    $("lond-sum").textContent = `${nl} lönd í ${alfur.length} ${alfur.length === 1 ? "heimsálfu" : "heimsálfum"}${nf ? ` og ${nf} fylki í Bandaríkjunum` : ""}.`;
+    const li = (attr, v, n) => `<li><button type="button" ${attr}="${esc(v)}">${esc(n)}</button></li>`;
+    const srt = l => l.sort((a, b) => a[1].localeCompare(b[1], "is"));
+    $("alfur").innerHTML = alfur.map(a => `<div class="alfa" style="--c:${ALFUR[a][1]}"><h3><button type="button" data-fly="${a}">${ALFUR[a][0]} <b>${grp[a].length}</b></button></h3><ul>${srt(grp[a]).map(([a3, n]) => li("data-land", a3, n)).join("")}</ul></div>`).join("")
+      + (nf ? `<div class="alfa" style="--c:${ALFUR.NA[1]}"><h3><button type="button" data-fly="US">Fylki í Bandaríkjunum <b>${nf}</b></button></h3><ul>${srt(Object.entries(FYLKI)).map(([en, n]) => li("data-fylki", en, n)).join("")}</ul></div>` : "");
+  }
+  const midja = o => { const b = o.b; return [ox + (b[0]+b[1])/2*k, oy + (b[2]+b[3])/2*k]; };
+  const tilHlutar = o => { nyttHov(o); fljuga(o.a3 === "USA" ? vb(VIEW.US) : o.fylki ? [o.b[0]-.03, o.b[1]+.03, o.b[2]-.03, o.b[3]+.03] : o.b, () => { const [x, y] = midja(o); syna(o, x, y); }); box.scrollIntoView({block:"nearest", behavior: REDUCED ? "auto" : "smooth"}); };
+  $("alfur").addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b || !ready) return;
+    if (b.dataset.fly){ nyttHov(null); fljuga(vb(VIEW[b.dataset.fly])); box.scrollIntoView({block:"nearest", behavior: REDUCED ? "auto" : "smooth"}); }
+    else if (b.dataset.land){ const o = C.find(c => c.a3 === b.dataset.land); if (o) tilHlutar(o); }
+    else if (b.dataset.fylki){ const o = S.find(s => s.n === b.dataset.fylki); if (o){ if (k < k0*3.6) k = k0*3.6; tilHlutar(o); } }
+  });
+  $("alfur").addEventListener("pointerover", e => { if (e.pointerType !== "mouse") return; const b = e.target.closest("[data-land],[data-fylki]"); if (!b) return;
+    nyttHov(b.dataset.land ? C.find(c => c.a3 === b.dataset.land) : S.find(s => s.n === b.dataset.fylki)); });
+  $("alfur").addEventListener("pointerout", e => { if (e.pointerType === "mouse" && e.target.closest("[data-land],[data-fylki]")) nyttHov(null); });
+
+  /* hleðsla */
+  new IntersectionObserver((en, ob) => { if (!en[0].isIntersecting) return; ob.disconnect();
+    fetch("data/lond.json").then(r => r.json()).then(g => {
+      borders = new Path2D(); sborders = new Path2D();
+      C = g.lond.map(([a3, a2, al, n, rings]) => { const o = prep(rings), col = ALFUR[al]?.[1] || "#44546f";
+        borders.addPath(o.p); return {...o, a3, a2, al, n, v: !!(a3 && LOND.lond[a3]), col, ljos: tint(col, 22)}; });
+      S = g.fylki.map(([n, rings]) => { const o = prep(rings); sborders.addPath(o.p); return {...o, n, fylki: true, v: n in FYLKI}; });
+      if (g.votn?.length) votn = prep(g.votn).p;
+      US = C.find(c => c.a3 === "USA"); ready = true; listi(); W = 0; staerd();
+    }).catch(() => { box.hidden = true; $("lond-sum").textContent = `${nl} lönd${nf ? ` og ${nf} fylki í Bandaríkjunum` : ""}.`;
+      $("alfur").innerHTML = `<div class="alfa"><ul>${Object.values(LOND.lond).map(n => `<li><span>${esc(n)}</span></li>`).join("")}</ul></div>`; });
   }, {rootMargin:"600px"}).observe(sec);
-  let gw0 = 0; new ResizeObserver(() => { const w = sec.clientWidth; if (w !== gw0){ gw0 = w; teikna(); } }).observe(sec);
+  new ResizeObserver(() => { if (ready && (box.clientWidth !== W || box.clientHeight !== H)) staerd(); }).observe(box);
 }
 
 /* ── Video ── */

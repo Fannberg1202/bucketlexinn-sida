@@ -252,7 +252,7 @@ window.FERDIR = [
 ];
 
 // Löndin sem Alexander hefur komið til (ISO-kóði: nafn) og fylkin í Bandaríkjunum (nafn á ensku eins og í lond.json: nafn á síðunni).
-// Kortin eru í data/lond.json (Natural Earth 1:50m og US Census, einfölduð).
+// Kortin eru í data/lond.json (Natural Earth 1:50m, einfölduð; íslensk landaheiti úr CLDR).
 window.LOND = {
   lond: { AUT: "Austurríki", BHS: "Bahamaeyjar", BEL: "Belgía", HRV: "Króatía", DNK: "Danmörk", FRA: "Frakkland", DEU: "Þýskaland",
     GRC: "Grikkland", ISL: "Ísland", ITA: "Ítalía", NOR: "Noregur", ESP: "Spánn", SWE: "Svíþjóð", GBR: "Bretland", USA: "Bandaríkin" },
