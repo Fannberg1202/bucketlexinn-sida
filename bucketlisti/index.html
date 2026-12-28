@@ -308,7 +308,7 @@
 
 <dialog id="dlg" aria-labelledby="dlg-h"></dialog>
 
-<script src="data/bucketlist.js"></script>
+<script src="data/bucketlist.js?v=b35568a497"></script>
 <script>
 (() => {
 "use strict";
@@ -673,7 +673,7 @@ if (LOND){
 
   /* hleðsla */
   new IntersectionObserver((en, ob) => { if (!en[0].isIntersecting) return; ob.disconnect();
-    fetch("data/lond.json").then(r => r.json()).then(g => {
+    fetch("data/lond.json?v=eb8039697b").then(r => r.json()).then(g => {
       borders = new Path2D(); sborders = new Path2D();
       C = g.lond.map(([a3, a2, al, n, rings]) => { const o = prep(rings), col = ALFUR[al]?.[1] || "#44546f";
         borders.addPath(o.p); return {...o, a3, a2, al, n, v: !!(a3 && LOND.lond[a3]), col, ljos: tint(col, 22)}; });
