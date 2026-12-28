@@ -7,6 +7,7 @@
 //   flokkur   "Ævintýri" | "Ferðalög" | "Áskorun" | "Upplifun" | "Lærdómur" | eitthvað nýtt
 //   stada     "lokid" | "planad" | "draumur"
 //   dags      dagsetning þegar klárað (YYYY-MM-DD, eða YYYY-MM ef dagurinn er óviss) eða áætluð dags.
+//   til       síðasti dagur ef atriðið nær yfir fleiri daga, t.d. ferð (YYYY-MM-DD, valkvætt)
 //   stadur    { nafn, lat, lng }   (valkvætt – birtist á kortinu)
 //   video     "ekkert" | "tekid" | "klippt" | "birt"
 //   instagram slóð á póstinn/reelið (valkvætt)
@@ -187,9 +188,9 @@ window.BUCKET = [
   { id: "spartan", titill: "Mud/Spartan keppni", flokkur: "Áskorun", stada: "draumur", video: "ekkert", verd: 1 },
   { id: "hyrox", titill: "Hyrox", flokkur: "Áskorun", stada: "draumur", video: "ekkert", verd: 1 },
   { id: "bungee", titill: "Bungee jump", flokkur: "Ævintýri", stada: "draumur", video: "ekkert", verd: 1 },
-  { id: "oktoberfest", titill: "Oktoberfest", flokkur: "Upplifun", stada: "draumur",
+  { id: "oktoberfest", titill: "Oktoberfest", flokkur: "Upplifun", stada: "planad", dags: "2027-09-23", til: "2027-09-27",
     stadur: { nafn: "München, Þýskalandi", lat: 48.13, lng: 11.55 }, video: "ekkert",
-    glosur: "Seinni hluta september til byrjun október.", verd: 2 },
+    glosur: "Fyrsta atriðið á planinu fyrir 2027.", verd: 2 },
   { id: "skida-eydimork", titill: "Skíða í eyðimörk", flokkur: "Ævintýri", stada: "draumur",
     stadur: { nafn: "Dúbaí", lat: 25.12, lng: 55.20 }, video: "ekkert",
     glosur: "Ski Dubai (innanhúss) eða sandbretti/sandskíði á sandöldum.", verd: 2 },

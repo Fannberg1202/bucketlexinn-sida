@@ -41,6 +41,24 @@
   .seg.todo{background:color-mix(in srgb,var(--c) 16%,#fff)}
   .seg:hover{transform:translateY(-4px)}
 
+  .plan{padding:4px 0 34px}
+  .plan .ph{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
+  .plan h2{font-size:24px}
+  .plan .ph p{margin:0;color:var(--mut);font-size:15px}
+  .plan .ph p b{color:var(--ink);font-weight:600}
+  .arid{position:relative;margin-top:16px;height:64px;border-radius:12px;background:var(--soft);overflow:hidden}
+  .arid .mn{position:absolute;top:0;bottom:0;border-left:1px solid var(--line);padding:0 0 7px 7px;display:flex;align-items:flex-end;font-size:12.5px;color:var(--mut)}
+  .arid .mn:first-child{border-left:0}
+  .arid .pm{position:absolute;top:10px;height:26px;min-width:12px;margin-left:-1px;border:0;padding:0;border-radius:7px;background:var(--c);cursor:pointer;box-shadow:0 4px 12px -6px var(--c);transition:transform .2s var(--ease)}
+  .arid .pm:hover{transform:translateY(-2px)}
+  .arid .nu{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--ink)}
+  .arid .nu::after{content:"Í dag";position:absolute;top:4px;left:6px;font-size:11.5px;font-weight:600;white-space:nowrap}
+  .pl{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+  .pl button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:12px 16px;border:1px solid color-mix(in srgb,var(--c) 45%,#fff);border-radius:14px;background:color-mix(in srgb,var(--c) 8%,#fff);cursor:pointer;transition:transform .2s var(--ease)}
+  .pl button:hover{transform:translateY(-2px)}
+  .pl .pd{font-size:13.5px;font-weight:650;color:color-mix(in srgb,var(--c) 80%,#000)}
+  .pl .pt{font-size:18px;font-weight:650;letter-spacing:-.015em}
+  .pl .pk{font-size:14px;color:var(--mut)}
   .tools{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line)}
   .tools .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding-top:12px;padding-bottom:12px}
   .sw{display:inline-flex;background:var(--soft);border-radius:10px;padding:3px}
@@ -240,6 +258,11 @@
       <div class="bar" id="bar" role="list" aria-label="Öll atriðin, einn reitur fyrir hvert"></div>
     </div>
   </section>
+  <section class="plan" id="plan" hidden aria-labelledby="plan-h">
+    <div class="ph"><h2 id="plan-h"></h2><p id="plan-n"></p></div>
+    <div class="arid" id="arid"></div>
+    <ul class="pl" id="pl"></ul>
+  </section>
 </div>
 
 <div class="tools" id="safn">
@@ -308,7 +331,7 @@
 
 <dialog id="dlg" aria-labelledby="dlg-h"></dialog>
 
-<script src="data/bucketlist.js?v=b35568a497"></script>
+<script src="data/bucketlist.js?v=63a5b6a459"></script>
 <script>
 (() => {
 "use strict";
@@ -321,6 +344,8 @@ const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;
 const fdate = s => { if(!s) return ""; const [y,m,d] = s.split("-").map(Number); return d ? `${d}. ${MAN[m-1]} ${y}` : `${MAN[m-1]} ${y}`; };
 const fmini = s => { if(!s) return ""; const [y,m] = s.split("-").map(Number); return `${MAN[m-1].slice(0,3)} ${y}`; };
 const clamp = (v,a,b) => Math.min(b, Math.max(a, v));
+const fspan = d => { if (!d.til || !d.dags) return fdate(d.dags); const [y,m,a] = d.dags.split("-").map(Number), [y2,m2,b] = d.til.split("-").map(Number);
+  return y === y2 && m === m2 ? `${a}.–${b}. ${MAN[m-1]} ${y}` : `${fdate(d.dags).replace(" " + y, y === y2 ? "" : " " + y)} – ${fdate(d.til)}`; };
 const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const $ = id => document.getElementById(id);
 const byId = Object.fromEntries(ALL.map(d => [d.id, d]));
@@ -394,7 +419,7 @@ let first = !REDUCED;
 function tile(d, i){
   const k = cat(d), pic = d.mynd || d.myndband;
   const art = pic ? `<span class="art pic">${d.mynd ? `<img src="${esc(d.mynd)}" alt="" loading="lazy">` : `<video src="${esc(d.myndband)}" muted playsinline preload="metadata"></video>`}${stamp(d)}</span>` : `<span class="art">${stamp(d)}</span>`;
-  const meta = [d.stadur?.nafn, isDone(d) ? fdate(d.dags) : d.stada==="planad" ? "Planað" : ""].filter(Boolean).join(", ") || d.flokkur || "";
+  const meta = [d.stadur?.nafn, isDone(d) ? fdate(d.dags) : d.stada==="planad" ? (d.dags ? fspan(d) : "Planað") : ""].filter(Boolean).join(", ") || d.flokkur || "";
   return `<li><button type="button" class="tile${isDone(d)?"":" todo"}${pic?" haspic":""}${first && isDone(d)?" hit":""}" style="--c:${k.c};--rot:${rot(d)}deg;--i:${i}" data-id="${esc(d.id)}">${art}<span class="cap"><span class="tt">${esc(d.titill)}</span><span class="tm">${esc(meta)}</span>${isDone(d) ? "" : kr(d.verd)}</span></button></li>`;
 }
 function drawTiles(){
@@ -463,7 +488,7 @@ function open(id, drawn){
   dlg.innerHTML = `<button type="button" class="x" aria-label="Loka">×</button><div class="d">${media}<div class="dt">
     <span class="badge${dn?"":" todo"}">${dn ? "Búið" : d.stada==="planad" ? "Planað" : "Draumur"}, ${esc((d.flokkur||"").toLowerCase())}</span>
     <h2 id="dlg-h">${esc(d.titill)}</h2>
-    <div class="facts">${d.stadur?.nafn ? `<span>${esc(d.stadur.nafn)}</span>` : ""}${d.dags ? `<span>${dn ? "" : "Áætlað "}${esc(fdate(d.dags))}</span>` : ""}${!dn && VERD[d.verd] ? `<span>Um ${VERD[d.verd]}</span>` : ""}${ferdOf(d.id) ? `<span>Í ferðinni <a href="#ferdir" class="tilferd">${esc(ferdOf(d.id).titill)}</a></span>` : ""}</div>
+    <div class="facts">${d.stadur?.nafn ? `<span>${esc(d.stadur.nafn)}</span>` : ""}${d.dags ? `<span>${dn ? esc(fdate(d.dags)) : `Planað ${esc(fspan(d))}`}</span>` : ""}${!dn && VERD[d.verd] ? `<span>Um ${VERD[d.verd]}</span>` : ""}${ferdOf(d.id) ? `<span>Í ferðinni <a href="#ferdir" class="tilferd">${esc(ferdOf(d.id).titill)}</a></span>` : ""}</div>
     ${d.glosur ? `<p class="say">${esc(d.glosur)}</p>` : ""}
     ${d.saga ? `<div class="saga">${String(d.saga).split(/\n\s*\n/).map(x => `<p>${esc(x.trim()).replace(/\n/g,"<br>")}</p>`).join("")}</div>` : ""}
     ${Array.isArray(d.myndir) && d.myndir.length ? `<div class="shots">${(d.mynd || d.myndband ? [`<button type="button" class="on" data-main="1" aria-label="${d.myndband ? "Sýna myndbandið" : "Sýna forsíðumyndina"}">${d.mynd ? `<img src="${esc(d.mynd)}" alt="">` : ""}${d.myndband ? `<span class="play" aria-hidden="true"></span>` : ""}</button>`] : []).concat(d.myndir.map((m,i) => /\.(mp4|webm)$/i.test(m) ? `<button type="button" data-src="${esc(m)}" data-vid="1" aria-label="Spila myndband ${i+1}"><video src="${esc(m)}#t=0.5" muted playsinline preload="metadata"></video><span class="play" aria-hidden="true"></span></button>` : `<button type="button" data-src="${esc(m)}" aria-label="Sýna mynd ${i+1}"><img src="${esc(m)}" alt="" loading="lazy"></button>`)).join("")}</div>` : ""}
@@ -505,8 +530,28 @@ $("q").oninput = e => { S.q = e.target.value.trim().toLowerCase(); S.view === "f
 $("draw").onclick = draw;
 document.addEventListener("click", e => {
   if (e.target.closest(".clr")) return clear();
-  const b = e.target.closest(".tile,.pin,.seg,.nopl button,.ferd button"); if (b && !dlg.contains(b)) open(b.dataset.id);
+  const b = e.target.closest(".tile,.pin,.seg,.nopl button,.ferd button,.pl button,.pm"); if (b && !dlg.contains(b)) open(b.dataset.id);
 });
+
+/* ── Planið ── */
+{
+  const idag = new Date().toISOString().slice(0,10);
+  const plan = D.filter(d => !isDone(d) && /^\d{4}-\d{2}-\d{2}$/.test(d.dags || "") && (d.til || d.dags) >= idag).sort((a,b) => a.dags.localeCompare(b.dags));
+  if (plan.length){
+    const Y = plan[0].dags.slice(0,4), ary = plan.filter(d => d.dags.startsWith(Y));
+    const t = s => Date.UTC(+s.slice(0,4), +s.slice(5,7)-1, +s.slice(8,10)), y0 = Date.UTC(+Y,0,1), y1 = Date.UTC(+Y+1,0,1), pct = ms => (ms - y0)/(y1 - y0)*100;
+    const dagar = s => Math.round((t(s) - t(idag))/864e5);
+    const eftir = d => { const n = dagar(d.dags); return n > 1 ? `eftir ${n} daga` : n === 1 ? "á morgun" : n === 0 ? "í dag" : "í gangi"; };
+    $("plan").hidden = false;
+    $("plan-h").textContent = `Planið ${Y}`;
+    $("plan-n").innerHTML = `Næst: <b>${esc(plan[0].titill)}</b> ${esc(eftir(plan[0]))}`;
+    const MS = ["jan","feb","mar","apr","maí","jún","júl","ágú","sep","okt","nóv","des"];
+    $("arid").innerHTML = MS.map((m,i) => `<span class="mn" style="left:${pct(Date.UTC(+Y,i,1)).toFixed(2)}%;width:${(pct(Date.UTC(+Y,i+1,1)) - pct(Date.UTC(+Y,i,1))).toFixed(2)}%">${m}</span>`).join("")
+      + (idag.startsWith(Y) ? `<span class="nu" style="left:${pct(t(idag)).toFixed(2)}%"></span>` : "")
+      + ary.map(d => `<button type="button" class="pm" style="--c:${cat(d).c};left:${pct(t(d.dags)).toFixed(2)}%;width:${(pct(t(d.til || d.dags) + 864e5) - pct(t(d.dags))).toFixed(2)}%" data-id="${esc(d.id)}" title="${esc(d.titill)}, ${esc(fspan(d))}" aria-label="${esc(d.titill)}, ${esc(fspan(d))}"></button>`).join("");
+    $("pl").innerHTML = ary.map(d => `<li><button type="button" style="--c:${cat(d).c}" data-id="${esc(d.id)}"><span class="pd">${esc(fspan(d).replace(" " + Y, ""))}</span><span class="pt">${esc(d.titill)}</span><span class="pk">${esc([d.stadur?.nafn, eftir(d)].filter(Boolean).join(" · "))}</span></button></li>`).join("");
+  }
+}
 
 /* ── Ferðir ── */
 if (FERDIR.length){
