@@ -236,7 +236,12 @@ window.BUCKET = [
     stadur: { nafn: "Chamonix, Frakklandi", lat: 45.83, lng: 6.86 }, video: "ekkert", verd: 2,
     glosur: "4.808 m, hæsta fjall Alpanna. Tímabilið er júní–september." },
   { id: "loftbelgur", titill: "Loftbelgsflug yfir Kappadókíu", flokkur: "Upplifun", stada: "draumur",
-    stadur: { nafn: "Kappadókía, Tyrklandi", lat: 38.64, lng: 34.83 }, video: "ekkert", verd: 2 }
+    stadur: { nafn: "Kappadókía, Tyrklandi", lat: 38.64, lng: 34.83 }, video: "ekkert", verd: 2 },
+  { id: "thurrbuningur", titill: "Þurrbúningsréttindi (Dry Suit)", flokkur: "Lærdómur", stada: "draumur",
+    stadur: { nafn: "Dive.is, Þingvöllum", lat: 64.2559, lng: -21.1166 }, video: "ekkert", verd: 1,
+    glosur: "Hjá Dive.is. Þarf til að kafa í Silfru." },
+  { id: "advanced-open-water", titill: "Advanced Open Water (PADI)", flokkur: "Lærdómur", stada: "draumur", video: "ekkert", verd: 1,
+    glosur: "Næsta stig eftir Open Water. Staður óákveðinn." }
 ];
 
 // Ferðir: stórar ferðir sem sameina nokkur atriði. "atridi" eru id úr BUCKET, "lika" er annað sem er gert í ferðinni.
