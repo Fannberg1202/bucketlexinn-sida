@@ -237,7 +237,7 @@ window.BUCKET = [
     glosur: "4.808 m, hæsta fjall Alpanna. Tímabilið er júní–september." },
   { id: "loftbelgur", titill: "Loftbelgsflug yfir Kappadókíu", flokkur: "Upplifun", stada: "draumur",
     stadur: { nafn: "Kappadókía, Tyrklandi", lat: 38.64, lng: 34.83 }, video: "ekkert", verd: 2 },
-  { id: "thurrbuningur", titill: "Þurrbúningsréttindi (Dry Suit)", flokkur: "Lærdómur", stada: "draumur",
+  { id: "thurrbuningur", titill: "Þurrbúningsréttindi (Dry Suit)", flokkur: "Lærdómur", stada: "planad", dags: "2027-02-09",
     stadur: { nafn: "Dive.is, Þingvöllum", lat: 64.2559, lng: -21.1166 }, video: "ekkert", verd: 1,
     glosur: "Hjá Dive.is. Þarf til að kafa í Silfru." },
   { id: "advanced-open-water", titill: "Advanced Open Water (PADI)", flokkur: "Lærdómur", stada: "draumur", video: "ekkert", verd: 1,
