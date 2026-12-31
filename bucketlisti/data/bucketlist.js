@@ -266,5 +266,5 @@ window.LOND = {
   lond: { AUT: "Austurríki", BHS: "Bahamaeyjar", BEL: "Belgía", HRV: "Króatía", DNK: "Danmörk", FRA: "Frakkland", DEU: "Þýskaland",
     GRC: "Grikkland", ISL: "Ísland", ITA: "Ítalía", NOR: "Noregur", ESP: "Spánn", SWE: "Svíþjóð", GBR: "Bretland", USA: "Bandaríkin" },
   fylki: { "Massachusetts": "Massachusetts", "Connecticut": "Connecticut", "New Jersey": "New Jersey", "Illinois": "Illinois",
-    "New Hampshire": "New Hampshire", "New York": "New York", "Florida": "Flórída" }
+    "New Hampshire": "New Hampshire", "New York": "New York", "Florida": "Flórída", "North Carolina": "Norður-Karólína" }
 };
